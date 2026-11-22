@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+        Author:  Carrnell Baskerville
+        Date:    November 21, 2026
+        Course:  SDC260 Web Interface Design - Project Milestone 2 (Style & Substance)
+        Page:    Checkout (checkout.html)
+        Purpose: Semantic HTML framework for this page of the Gym Apparel CO. store; all styling
+                 is in css/styles.css and the small enhancements are in js/main.js.
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Gym Apparel CO.</title>
+    <meta name="description" content="Enter your contact and shipping details to place a Gym Apparel CO. order.">
+    <meta name="theme-color" content="#0F0E0C">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Gym Apparel CO.">
+    <meta property="og:title" content="Checkout | Gym Apparel CO.">
+    <meta property="og:description" content="Enter your contact and shipping details to place a Gym Apparel CO. order.">
+    <link rel="icon" type="image/png" href="images/favicon-64.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;800&amp;display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Announcement bar: scrolling ticker and the "Pause motion" switch -->
+    <div class="promo-bar">
+        <div class="ticker" role="region" aria-label="Store announcements">
+            <ul class="ticker__track is-looping">
+                <li>Grand opening coming soon</li>
+                <li><span class="rg">G</span>ym Ball &middot; indoor size 7</li>
+                <li><span class="rg">G</span>ym Soxx compression</li>
+                <li><span class="rg">G</span>url Soxx &middot; coming soon</li>
+                <li>Embroidered logo caps</li>
+                <li>Each Rep. 1 Focus. 1 Goal.</li>
+                <!-- Second copy makes the loop seamless; screen readers skip it -->
+                <li aria-hidden="true">Grand opening coming soon</li>
+                <li aria-hidden="true"><span class="rg">G</span>ym Ball &middot; indoor size 7</li>
+                <li aria-hidden="true"><span class="rg">G</span>ym Soxx compression</li>
+                <li aria-hidden="true"><span class="rg">G</span>url Soxx &middot; coming soon</li>
+                <li aria-hidden="true">Embroidered logo caps</li>
+                <li aria-hidden="true">Each Rep. 1 Focus. 1 Goal.</li>
+            </ul>
+        </div>
+        <input type="checkbox" id="motion-toggle" class="motion-toggle__input">
+        <label for="motion-toggle" class="motion-toggle">Pause motion</label>
+    </div>
+
+    <header class="site-header">
+        <div class="container header__inner">
+            <a class="brand" href="index.html">
+                <img src="images/logo-gym-apparel-co.png" alt="Gym Apparel CO. home" width="114" height="64">
+            </a>
+            <nav class="main-nav" aria-label="Main">
+                <ul class="nav__list">
+                    <li><a href="shop.html">Shop All</a></li>
+                    <li><a href="shop.html#gym-ball"><span class="rg">G</span>ym Ball</a></li>
+                    <li><a href="shop.html#soxx">Soxx</a></li>
+                    <li><a href="shop.html#caps">Caps</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="about.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <a class="cart-link" href="cart.html">Cart <span class="cart-count" aria-hidden="true">0</span><span class="sr-only">, 0 items</span></a>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-banner" aria-labelledby="page-title">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><span aria-current="page">Checkout</span></li>
+                    </ol>
+                </nav>
+                <h1 id="page-title" class="enter">Checkout</h1>
+                <p class="enter enter--2">Contact, shipping and payment in three quick steps.</p>
+            </div>
+        </section>
+
+        <section class="section" aria-label="Checkout form">
+            <div class="container checkout-layout">
+                <!-- Demo form: JavaScript sends the shopper to the confirmation page without
+                     sending or saving anything. Milestone 4 builds full validation. -->
+                <form class="reveal" action="confirmation.html" method="post" data-demo-form data-next="confirmation.html">
+                    <p class="notice"><strong>Demo checkout:</strong> no payment is taken and nothing you type is sent or stored.</p>
+
+                    <fieldset>
+                        <legend>1. Contact</legend>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="email">Email</label>
+                                <input id="email" name="email" type="email" autocomplete="email" required>
+                            </div>
+                            <div class="field">
+                                <label for="phone">Phone (optional)</label>
+                                <input id="phone" name="phone" type="tel" autocomplete="tel">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>2. Shipping address</legend>
+                        <div class="field">
+                            <label for="full-name">Full name</label>
+                            <input id="full-name" name="name" type="text" autocomplete="name" required>
+                        </div>
+                        <div class="field">
+                            <label for="street">Street address</label>
+                            <input id="street" name="street" type="text" autocomplete="address-line1" required>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="city">City</label>
+                                <input id="city" name="city" type="text" autocomplete="address-level2" required>
+                            </div>
+                            <div class="field">
+                                <label for="state">State</label>
+                                <input id="state" name="state" type="text" autocomplete="address-level1" required>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="zip">ZIP code</label>
+                            <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" aria-describedby="zip-hint" required>
+                            <p id="zip-hint" class="hint">5 digits, for example 22314</p>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>3. Delivery and payment</legend>
+                        <div class="choice">
+                            <input id="ship-standard" type="radio" name="shipping" value="standard" checked>
+                            <label for="ship-standard">Standard shipping</label>
+                        </div>
+                        <div class="choice">
+                            <input id="ship-express" type="radio" name="shipping" value="express">
+                            <label for="ship-express">Express shipping</label>
+                        </div>
+                        <p class="hint">Payment will be handled by a secure checkout provider at launch. This demo does not collect card details.</p>
+                    </fieldset>
+
+                    <button class="btn btn--gold btn--block" type="submit">Place Demo Order</button>
+                </form>
+
+                <aside class="summary-card reveal" aria-labelledby="summary-title">
+                    <h2 id="summary-title">Your Order</h2>
+                    <dl>
+                        <dt><span class="rg">G</span>ym Ball &mdash; Black &amp; Gold &times; 1</dt>
+                        <dd>$49.99</dd>
+                        <dt><span class="rg">G</span>ym Soxx Compression &times; 2</dt>
+                        <dd>$35.98</dd>
+                        <dt class="total">Total (before shipping)</dt>
+                        <dd class="total">$85.97</dd>
+                    </dl>
+                    <p><a href="cart.html">Edit cart</a></p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer__grid">
+            <div class="footer__brand">
+                <a href="index.html"><img src="images/logo-gym-apparel-co.png" alt="Gym Apparel CO. home" width="200" height="112" loading="lazy"></a>
+                <p>Gear for the gym rat: basketballs, compression socks and embroidered caps for the ones who show up and put in the work.</p>
+            </div>
+            <nav aria-label="Shop links">
+                <h2>Shop</h2>
+                <ul>
+                    <li><a href="shop.html">Shop All</a></li>
+                    <li><a href="shop.html#gym-ball"><span class="rg">G</span>ym Ball</a></li>
+                    <li><a href="shop.html#soxx"><span class="rg">G</span>ym Soxx &amp; <span class="rg">G</span>url Soxx</a></li>
+                    <li><a href="shop.html#caps">Logo Caps</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Company links">
+                <h2>Company</h2>
+                <ul>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="about.html#contact">Contact</a></li>
+                    <li><a href="about.html#faq">FAQ</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Order links">
+                <h2>Orders</h2>
+                <ul>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="checkout.html">Checkout</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="container footer__bottom">
+            <p>&copy; 2026 <span class="rg">G</span>ym Apparel CO. LLC. Demo storefront built for SDC260. Not open for orders; prices shown are samples.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

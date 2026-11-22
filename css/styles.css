@@ -1,0 +1,1769 @@
+/*
+    Author:  Carrnell Baskerville
+    Date:    November 21, 2026
+    Course:  SDC260 Web Interface Design - Project Milestone 2 (Style & Substance)
+    Purpose: External stylesheet for the Gym Apparel CO. online store. It applies the brand
+             theme from Milestone 1 (colors, fonts, reversed G), lays out every page with
+             Flexbox and CSS Grid, switches layouts with mobile-first media queries, and adds
+             the motion layer with transitions, transforms and @keyframes animations.
+
+    Builds on: 2.3 Monstrous Adaptability (Flexbox cards), 2.4 Legendary Layouts (CSS Grid,
+               clip-path, ::before/::after), 2.5 Responsive Recipes (CSS variables, mobile-first
+               min-width media queries at 768px and 1024px).
+    References: MDN Web Docs - CSS (developer.mozilla.org/en-US/docs/Web/CSS)
+                W3Schools - CSS Tutorial (www.w3schools.com/css/)
+
+    Sections:  1 Design tokens   2 Base styles   3 Utilities   4 Header and navigation
+               5 Buttons   6 Homepage   7 Inner pages   8 Footer   9 Motion
+              10 Responsive layout   11 Accessibility overrides for motion
+*/
+
+
+/* ========================================
+   1. DESIGN TOKENS
+   ----------------------------------------
+   CSS variables stored in :root (same approach as 2.5 Responsive Recipes).
+   Change a color here and it updates everywhere on the site.
+======================================== */
+:root {
+    /* Brand palette from the Milestone 1 Brand Theme (all text pairs >= 4.5:1) */
+    --ink:        #0F0E0C;   /* header text, footer, body text on light backgrounds */
+    --charcoal:   #1A1814;   /* hero and dark panels */
+    --cream:      #F3EEE4;   /* main page background, text on dark */
+    --parchment:  #FBF3DC;   /* matches the logo animation background exactly */
+    --gold:       #FFBF00;   /* logo, buttons, accents - only on dark backgrounds */
+    --deep-gold:  #7A5A00;   /* links and small accents on light backgrounds */
+    --stone:      #A79F90;   /* secondary text on dark backgrounds */
+    --gold-glow:  rgba(255, 191, 0, 0.35);
+
+    /* Typography: heavy uppercase display font + plain readable body font */
+    --font-display: "Anton", "Arial Narrow", Impact, sans-serif;
+    --font-body:    "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+
+    /* Spacing and shape */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2.5rem;
+    --space-xl: 4rem;
+    --radius:   14px;
+    --max-width: 1200px;
+    --shadow:   0 10px 30px rgba(15, 14, 12, 0.12);
+    --shadow-gold: 0 14px 40px rgba(255, 191, 0, 0.28);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* ========================================
+   2. BASE STYLES
+   ----------------------------------------
+   Page-wide defaults: font, colors, images and a visible keyboard focus outline.
+======================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink);
+    background-color: var(--cream);
+    overflow-x: hidden;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;              /* Anton is already heavy */
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.05;
+    margin: 0 0 var(--space-sm);
+}
+
+h1 { font-size: clamp(2.4rem, 7vw, 4.75rem); }
+h2 { font-size: clamp(1.9rem, 4.5vw, 3rem); }
+h3 { font-size: clamp(1.25rem, 2.4vw, 1.6rem); }
+
+p {
+    margin: 0 0 var(--space-sm);
+}
+
+/* Keeps the tilted slogan band and spinning ring from causing sideways scrolling */
+main {
+    overflow-x: clip;
+}
+
+a {
+    color: var(--deep-gold);
+    text-underline-offset: 3px;
+}
+
+/* A clear, thick focus outline so keyboard users always see where they are */
+:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+
+/* ========================================
+   3. UTILITIES
+   ----------------------------------------
+   Small reusable classes used on every page.
+======================================== */
+.container {
+    width: min(100% - 2rem, var(--max-width));
+    margin-inline: auto;
+}
+
+/* Hides text visually but keeps it available to screen readers */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* The brand's reversed (mirrored) capital G. The letter is still a real "G"
+   in the HTML, so screen readers and search engines read "Gym" normally. */
+.rg {
+    display: inline-block;
+    transform: scaleX(-1);
+}
+
+/* "Skip to main content" link: hidden until a keyboard user presses Tab */
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100px;
+    z-index: 100;
+    padding: 0.75rem 1.25rem;
+    background: var(--gold);
+    color: var(--ink);
+    font-weight: 800;
+    border-radius: 0 0 8px 8px;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.section {
+    padding-block: var(--space-xl);
+}
+
+.section__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+}
+
+.section__head p {
+    max-width: 46ch;
+    margin: 0;
+}
+
+/* Small gold bar that grows under section titles */
+.title-bar::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 6px;
+    margin-top: 0.6rem;
+    background: var(--gold);
+    border-radius: 3px;
+    transform-origin: left;
+}
+
+.demo-note {
+    font-size: 0.85rem;
+    color: #4A463E;
+}
+
+/* Alternate section background so page sections are easy to tell apart */
+.section--alt {
+    background: var(--parchment);
+}
+
+
+/* ========================================
+   4. HEADER, ANNOUNCEMENT TICKER AND NAVIGATION
+   ----------------------------------------
+   The header uses CSS Grid to place the logo, menu and cart button.
+   The announcement ticker is a Flexbox row moved by a @keyframes animation.
+======================================== */
+.promo-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    background: var(--ink);
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding-right: 0.5rem;
+}
+
+.ticker {
+    flex: 1;
+    overflow: hidden;
+    /* soft fade at both edges */
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.ticker__track {
+    display: flex;
+    width: max-content;
+    margin: 0;
+    padding: 0.55rem 0;
+    list-style: none;
+    animation: ticker-scroll 32s linear infinite;
+}
+
+.ticker__track li {
+    padding-inline: 1.5rem;
+    white-space: nowrap;
+}
+
+.ticker__track li::before {
+    content: "\2726";        /* four-point star */
+    margin-right: 1.5rem;
+    color: var(--stone);
+}
+
+.ticker:hover .ticker__track,
+.ticker:focus-within .ticker__track {
+    animation-play-state: paused;
+}
+
+/* "Pause motion" switch - a real checkbox with a button-style label */
+.motion-toggle__input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.motion-toggle {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 32px;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--stone);
+    border-radius: 999px;
+    color: var(--cream);
+    font-size: 0.72rem;
+    cursor: pointer;
+}
+
+.motion-toggle::before {
+    content: "\275A\275A";   /* pause bars */
+    font-size: 0.6rem;
+    letter-spacing: -0.1em;
+    color: var(--gold);
+}
+
+.motion-toggle__input:checked + .motion-toggle {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--ink);
+}
+
+.motion-toggle__input:checked + .motion-toggle::before {
+    content: "\25B6";        /* play triangle */
+    color: var(--ink);
+}
+
+.motion-toggle__input:focus-visible + .motion-toggle {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(243, 238, 228, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 3px solid var(--gold);
+}
+
+.header__inner {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+        "brand . cart"
+        "nav   nav nav";
+    align-items: center;
+    gap: 0.25rem var(--space-sm);
+    padding-block: 0.5rem;
+}
+
+.brand {
+    grid-area: brand;
+    display: block;
+    transition: transform 0.3s var(--ease-out);
+}
+
+.brand img {
+    height: 52px;
+    width: auto;
+}
+
+.brand:hover {
+    transform: scale(1.05) rotate(-1deg);
+}
+
+.main-nav {
+    grid-area: nav;
+    overflow-x: auto;         /* phones: the menu scrolls sideways */
+    scrollbar-width: none;
+}
+
+.nav__list {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav__list a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;          /* comfortable touch target */
+    padding: 0 0.75rem;
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Underline that grows out from the center on hover */
+.nav__list a::after {
+    content: "";
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 8px;
+    height: 3px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transition: transform 0.3s var(--ease-out);
+}
+
+.nav__list a:hover::after,
+.nav__list a[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+.nav__list a[aria-current="page"]::after {
+    background: var(--deep-gold);
+}
+
+.cart-link {
+    grid-area: cart;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    background: var(--ink);
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 999px;
+    transition: transform 0.2s var(--ease-out), box-shadow 0.2s;
+}
+
+.cart-link:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-gold);
+}
+
+.cart-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 0.35rem;
+    background: var(--gold);
+    color: var(--ink);
+    border-radius: 999px;
+    font-size: 0.75rem;
+}
+
+
+/* ========================================
+   5. BUTTONS
+   ----------------------------------------
+   Pill-shaped buttons with a light streak (::before) that sweeps on hover.
+======================================== */
+.btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.8rem 1.6rem;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.2s var(--ease-out), box-shadow 0.25s, background-color 0.25s, color 0.25s;
+}
+
+/* Light streak that sweeps across a button on hover */
+.btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.6s var(--ease-out);
+}
+
+.btn:hover::before {
+    transform: translateX(120%);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn--gold {
+    background: var(--gold);
+    color: var(--ink);
+}
+
+.btn--gold:hover {
+    box-shadow: var(--shadow-gold);
+}
+
+.btn--outline {
+    border-color: var(--cream);
+    color: var(--cream);
+    background: transparent;
+}
+
+.btn--outline:hover {
+    background: var(--cream);
+    color: var(--ink);
+}
+
+.btn--dark {
+    background: var(--ink);
+    color: var(--gold);
+}
+
+.btn--dark:hover {
+    box-shadow: var(--shadow);
+}
+
+.btn--block {
+    width: 100%;
+}
+
+
+/* ========================================
+   6. HOMEPAGE
+   ----------------------------------------
+   Cards use Grid (as in 2.4 and 2.5) and Flexbox (as in 2.3), plus
+   hover transforms and transitions for motion.
+======================================== */
+
+/* 6a. Hero */
+.hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(60rem 30rem at 85% 20%, rgba(255, 191, 0, 0.16), transparent 60%),
+        radial-gradient(40rem 25rem at 0% 100%, rgba(255, 191, 0, 0.08), transparent 60%),
+        var(--charcoal);
+    color: var(--cream);
+    padding-block: var(--space-lg) var(--space-xl);
+}
+
+.hero__grid {
+    position: relative;
+    display: grid;
+    gap: var(--space-lg);
+    align-items: center;
+}
+
+.hero .eyebrow {
+    color: var(--gold);
+    padding: 0.4rem 0.9rem;
+    border: 1px solid rgba(255, 191, 0, 0.5);
+    border-radius: 999px;
+}
+
+.pulse-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 1.8s ease-out infinite;
+}
+
+.hero h1 {
+    margin-top: var(--space-md);
+}
+
+.hero h1 .line {
+    display: block;
+}
+
+/* Gold shine that keeps sweeping across "Gym Rat" */
+.shine {
+    background: linear-gradient(110deg, var(--gold) 35%, #FFF1BF 50%, var(--gold) 65%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 4s linear infinite;
+}
+
+/* The mirrored G is its own little box, so it needs its own copy of the shine */
+.shine .rg {
+    background: inherit;
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.hero__lead {
+    max-width: 44ch;
+    font-size: 1.1rem;
+    color: var(--stone);
+}
+
+.hero__actions {
+    display: flex;                 /* buttons sit side by side (Flexbox, as in 2.3) */
+    flex-wrap: wrap;               /* and wrap to a new line on narrow screens */
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+}
+
+/* Staggered entrance for the hero text */
+.enter {
+    animation: rise 0.9s var(--ease-out) both;
+}
+
+.enter--2 { animation-delay: 0.12s; }
+.enter--3 { animation-delay: 0.24s; }
+.enter--4 { animation-delay: 0.36s; }
+.enter--5 { animation-delay: 0.5s; }
+
+/* Logo animation frame */
+.hero__media {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: clamp(1rem, 4vw, 2.5rem);
+}
+
+/* Spinning weight-plate ring behind the video */
+.plate-ring {
+    position: absolute;
+    width: min(115%, 640px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, transparent 54%, rgba(255, 191, 0, 0.5) 55%, transparent 56%, transparent 63%, rgba(255, 191, 0, 0.25) 64%, transparent 66%),
+        repeating-conic-gradient(from 0deg, rgba(255, 191, 0, 0.18) 0deg 2deg, transparent 2deg 30deg);
+    mask-image: radial-gradient(circle, transparent 40%, #000 41%);
+    animation: spin 24s linear infinite;
+    pointer-events: none;
+}
+
+.video-frame {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    background: var(--parchment);
+    border: 3px solid var(--gold);
+    border-radius: var(--radius);
+    overflow: hidden;
+    animation: glow 3.2s ease-in-out infinite;
+    transform: rotate(-1.5deg);
+    transition: transform 0.5s var(--ease-out);
+}
+
+.video-frame:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.video-frame video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--parchment);
+}
+
+/* Video buttons (added by js/main.js; hidden if JavaScript is off,
+   in which case the browser's own video controls are shown instead) */
+.video-controls {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: none;
+    gap: 0.5rem;
+}
+
+.js .video-controls {
+    display: flex;
+}
+
+.video-btn {
+    min-height: 40px;
+    padding: 0.4rem 0.9rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--gold);
+    font: 800 0.75rem/1 var(--font-body);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s var(--ease-out);
+}
+
+.video-btn:hover {
+    transform: translateY(-2px);
+}
+
+.video-btn.is-active {
+    background: var(--gold);
+    color: var(--ink);
+}
+
+/* 6b. Kinetic slogan band */
+.slogan-band {
+    overflow: hidden;
+    background: var(--gold);
+    color: var(--ink);
+    border-block: 4px solid var(--ink);
+    transform: rotate(-1.2deg) scale(1.02);
+    margin-block: -1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.slogan__track {
+    display: flex;
+    width: max-content;
+    margin: 0;
+    padding: 0.9rem 0;
+    list-style: none;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    animation: ticker-scroll 26s linear infinite reverse;
+}
+
+.slogan__track li {
+    padding-inline: 1.25rem;
+    white-space: nowrap;
+}
+
+.slogan__track li:nth-child(even) {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--ink);
+}
+
+/* 6c. Category cards */
+.category-grid,
+.product-grid {
+    display: grid;                 /* Grid container: one column on phones */
+    gap: var(--space-md);          /* space between rows and columns */
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.category-card {
+    position: relative;
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--charcoal);
+    color: var(--cream);
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s;
+}
+
+.category-card img,
+.category-card .placeholder-tile {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease-out), opacity 0.4s;
+}
+
+.category-card::after {           /* dark fade so the label is readable */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 45%, rgba(15, 14, 12, 0.92));
+}
+
+.category-card__label {
+    position: absolute;
+    left: var(--space-md);
+    right: var(--space-md);
+    bottom: var(--space-md);
+    z-index: 1;
+}
+
+.category-card__label h3 {
+    margin: 0;
+    color: var(--cream);
+}
+
+.category-card__label > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.3rem;
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.category-card__label > span::after {
+    content: "\2192";               /* arrow */
+    transition: transform 0.3s var(--ease-out);
+}
+
+.category-card:hover,
+.category-card:focus-visible {
+    transform: translateY(-8px) rotate(-0.5deg);
+    box-shadow: var(--shadow-gold);
+}
+
+.category-card:hover img,
+.category-card:focus-visible img {
+    transform: scale(1.08);
+}
+
+.category-card:hover .category-card__label > span::after {
+    transform: translateX(6px);
+}
+
+/* Branded tile used where a product photo is not ready yet (Gurl Soxx) */
+.placeholder-tile {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 0.5rem;
+    background:
+        linear-gradient(120deg, transparent 30%, rgba(255, 191, 0, 0.25) 50%, transparent 70%) 0 0 / 250% 100%,
+        radial-gradient(circle at 50% 40%, #2B2720, var(--ink));
+    color: var(--gold);
+    text-align: center;
+    animation: shimmer 3.5s linear infinite;
+}
+
+.placeholder-tile strong {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.placeholder-tile small {
+    color: var(--stone);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+/* 6d. Product cards (homepage featured + shop page) */
+.product-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #FFFFFF;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.35s var(--ease-out), box-shadow 0.35s;
+}
+
+.product-card:hover,
+.product-card:focus-within {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-gold);
+}
+
+.product-card__media {
+    position: relative;
+    overflow: hidden;
+    background: var(--parchment);
+}
+
+.product-card__media img,
+.product-card__media .placeholder-tile {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease-out);
+}
+
+.product-card:hover .product-card__media img {
+    transform: scale(1.07);
+}
+
+.badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 1;
+    padding: 0.3rem 0.7rem;
+    background: var(--ink);
+    color: var(--gold);
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.product-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: var(--space-md);
+}
+
+.product-card__body h3 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.product-card__body h3 a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+/* makes the whole card clickable while keeping one real link */
+.product-card__body h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.product-card {
+    position: relative;
+}
+
+.product-card__meta {
+    color: #4A463E;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.price {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-weight: 800;
+    font-size: 1.15rem;
+}
+
+/* 6e. Brand story band */
+.story-band {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--cream);
+    text-align: center;
+}
+
+.story-band::before {               /* giant faded rat in the background */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../images/rat-mark.png") center / min(70vw, 520px) no-repeat;
+    opacity: 0.06;
+    filter: invert(1);
+}
+
+.story-band .container {
+    position: relative;
+}
+
+.story-band .eyebrow {
+    color: var(--gold);
+}
+
+.story-band h2 {
+    font-size: clamp(2.4rem, 7vw, 5rem);
+}
+
+.story-band h2 .word {
+    display: inline-block;
+}
+
+.story-band h2 .word--gold {
+    color: var(--gold);
+}
+
+.story-band p {
+    max-width: 58ch;
+    margin-inline: auto;
+    color: var(--stone);
+    font-size: 1.1rem;
+}
+
+/* 6f. Email sign-up */
+.signup {
+    background:
+        repeating-linear-gradient(135deg, rgba(15, 14, 12, 0.06) 0 12px, transparent 12px 24px),
+        var(--gold);
+    color: var(--ink);
+}
+
+.signup__inner {
+    display: grid;
+    gap: var(--space-md);
+    align-items: center;
+}
+
+.signup h2 {
+    margin-bottom: 0.25rem;
+}
+
+.signup-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.signup-form label {
+    flex-basis: 100%;
+    font-weight: 800;
+}
+
+.signup-form input {
+    flex: 1 1 240px;
+}
+
+.form-status {
+    flex-basis: 100%;
+    min-height: 1.5em;
+    margin: 0;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   7. INNER PAGES
+   ----------------------------------------
+   Shop, product, cart, checkout, confirmation and about page styles.
+======================================== */
+
+/* 7a. Page banner (top of every inner page) */
+.page-banner {
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); /* angled bottom edge (clip-path, as in 2.4) */
+    background:
+        radial-gradient(40rem 18rem at 90% 0%, rgba(255, 191, 0, 0.18), transparent 60%),
+        var(--charcoal);
+    color: var(--cream);
+    padding-block: var(--space-lg) calc(var(--space-lg) + 1.5rem); /* extra room for the angled edge */
+}
+
+.page-banner h1 {
+    margin: 0.5rem 0;
+}
+
+.page-banner p {
+    max-width: 52ch;
+    margin: 0;
+    color: var(--stone);
+}
+
+.breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+}
+
+.breadcrumb li + li::before {
+    content: "/";
+    margin-right: 0.4rem;
+    color: var(--stone);
+}
+
+.breadcrumb a {
+    color: var(--gold);
+}
+
+.breadcrumb [aria-current="page"] {
+    color: var(--stone);
+}
+
+/* 7b. Shop page */
+.filter-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.filter-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.1rem;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.filter-nav a:hover {
+    background: var(--ink);
+    color: var(--gold);
+    transform: translateY(-2px);
+}
+
+.shop-section {
+    padding-top: var(--space-lg);
+    scroll-margin-top: 140px;      /* keeps the sticky header off the heading */
+}
+
+/* Wide feature photo at the top of a shop section */
+.feature-strip {
+    position: relative;
+    margin: 0 0 var(--space-md);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.feature-strip img {
+    width: 100%;
+    aspect-ratio: 5 / 2;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease-out);
+}
+
+.feature-strip:hover img {
+    transform: scale(1.04);
+}
+
+.feature-strip figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 2rem var(--space-md) var(--space-sm);
+    background: linear-gradient(180deg, transparent, rgba(15, 14, 12, 0.9));
+    color: var(--cream);
+    font-weight: 600;
+}
+
+/* 7c. Product detail */
+.product-detail {
+    display: grid;
+    gap: var(--space-lg);
+    align-items: start;
+}
+
+.product-gallery {
+    margin: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--parchment);
+    box-shadow: var(--shadow);
+}
+
+.product-gallery img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.product-gallery figcaption {
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+    color: #4A463E;
+}
+
+.product-info .price {
+    font-size: 1.75rem;
+    padding: 0;
+    margin-bottom: var(--space-sm);
+}
+
+.product-form {
+    display: grid;
+    gap: var(--space-sm);
+    margin-block: var(--space-md);
+}
+
+details {
+    border-top: 1px solid rgba(15, 14, 12, 0.15);
+    padding-block: 0.9rem;
+}
+
+details summary {
+    cursor: pointer;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    min-height: 32px;
+}
+
+details[open] summary {
+    color: var(--deep-gold);
+}
+
+/* 7d. Shared form fields (product, sign-up, checkout, contact) */
+.field {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.field label,
+legend {
+    font-weight: 800;
+    font-size: 0.9rem;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.7rem 0.9rem;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: var(--ink);
+    font: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--deep-gold);
+    box-shadow: 0 0 0 4px var(--gold-glow);
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+fieldset {
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0 0 var(--space-md);
+    padding: var(--space-md);
+    border: 2px solid rgba(15, 14, 12, 0.15);
+    border-radius: var(--radius);
+    background: #FFFFFF;
+}
+
+legend {
+    padding: 0 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+}
+
+.field-row {
+    display: grid;
+    gap: var(--space-sm);
+}
+
+/* Radio buttons: input and label side by side, easy to tap */
+.choice {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 44px;
+}
+
+.choice input {
+    width: 22px;
+    min-height: 22px;
+    height: 22px;
+    accent-color: var(--ink);
+}
+
+.choice label {
+    font-weight: 600;
+}
+
+.hint {
+    font-size: 0.85rem;
+    color: #4A463E;
+    margin: 0;
+}
+
+.notice {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: var(--space-sm) var(--space-md);
+    margin-bottom: var(--space-md);
+    border-left: 6px solid var(--deep-gold);
+    border-radius: 8px;
+    background: var(--parchment);
+}
+
+/* 7e. Cart */
+.cart-layout,
+.checkout-layout {
+    display: grid;
+    gap: var(--space-lg);
+    align-items: start;
+}
+
+.cart-layout > *,
+.checkout-layout > * {
+    min-width: 0;                  /* lets the table scroll instead of widening the page */
+}
+
+.table-wrap {
+    overflow-x: auto;              /* phones: the table scrolls sideways inside its box */
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.cart-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    background: #FFFFFF;
+}
+
+.cart-table caption {
+    text-align: left;
+    padding-bottom: 0.5rem;
+    font-weight: 600;
+    color: #4A463E;
+}
+
+.cart-table th,
+.cart-table td {
+    padding: 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(15, 14, 12, 0.1);
+    vertical-align: middle;
+}
+
+.cart-table thead th {
+    background: var(--ink);
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.cart-item img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cart-table input {
+    width: 5rem;
+}
+
+.summary-card {
+    position: sticky;
+    top: 130px;
+    padding: var(--space-md);
+    background: var(--charcoal);
+    color: var(--cream);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.summary-card h2 {
+    font-size: 1.6rem;
+    color: var(--gold);
+}
+
+.summary-card dl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem 1rem;
+    margin: 0 0 var(--space-md);
+}
+
+.summary-card dt {
+    color: var(--stone);
+}
+
+.summary-card dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+}
+
+.summary-card .total {
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(243, 238, 228, 0.2);
+    color: var(--cream);
+    font-weight: 800;
+    font-size: 1.15rem;
+}
+
+.summary-card a:not(.btn) {
+    color: var(--gold);
+}
+
+/* 7f. Confirmation */
+.confirm {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-sm);
+    text-align: center;
+}
+
+.check-badge {
+    width: 120px;
+    height: 120px;
+}
+
+.check-badge circle {
+    fill: var(--ink);
+    stroke: var(--gold);
+    stroke-width: 4;
+    animation: pop 0.6s var(--ease-out) both;
+    transform-origin: center;
+}
+
+.check-badge path {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 80;
+    stroke-dashoffset: 80;
+    animation: draw 0.6s 0.45s var(--ease-out) forwards;
+}
+
+.order-number {
+    padding: 0.6rem 1.2rem;
+    border: 2px dashed var(--deep-gold);
+    border-radius: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+/* 7g. About */
+.about-intro {
+    display: grid;
+    gap: var(--space-lg);
+    align-items: center;
+}
+
+.logo-plate {
+    margin: 0;
+    padding: var(--space-lg);
+    background: var(--parchment);
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: 12px 12px 0 var(--gold);
+}
+
+.values {
+    display: grid;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.value-card {
+    height: 100%;
+    padding: var(--space-md);
+    background: #FFFFFF;
+    border-top: 6px solid var(--gold);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.3s var(--ease-out);
+}
+
+.value-card:hover {
+    transform: translateY(-6px);
+}
+
+.value-card .num {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--deep-gold);
+}
+
+.contact-layout {
+    display: grid;
+    gap: var(--space-lg);
+}
+
+
+/* ========================================
+   8. FOOTER
+   ----------------------------------------
+   Dark footer with the logo on a cream badge so the black rat stays visible.
+======================================== */
+.site-footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding-block: var(--space-xl) var(--space-md);
+    border-top: 6px solid var(--gold);
+}
+
+.footer__grid {
+    display: grid;
+    gap: var(--space-lg);
+}
+
+.footer__brand img {
+    width: 200px;
+    padding: 0.75rem;
+    background: var(--cream);
+    border-radius: var(--radius);
+}
+
+.footer__brand p {
+    margin-top: var(--space-sm);
+    color: var(--stone);
+    max-width: 32ch;
+}
+
+.site-footer h2 {
+    font-size: 1.2rem;
+    color: var(--gold);
+}
+
+.site-footer ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-footer li a {
+    display: inline-block;
+    padding-block: 0.4rem;
+    color: var(--cream);
+    text-decoration: none;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.site-footer li a:hover {
+    color: var(--gold);
+    transform: translateX(4px);
+}
+
+.footer__bottom {
+    margin-top: var(--space-lg);
+    padding-top: var(--space-md);
+    border-top: 1px solid rgba(243, 238, 228, 0.15);
+    color: var(--stone);
+    font-size: 0.85rem;
+}
+
+
+/* ========================================
+   9. MOTION - every animation used on the site
+   ----------------------------------------
+   Every @keyframes animation in one place (W3Schools: CSS Animations;
+   MDN: Animations and Scroll-driven animations).
+======================================== */
+@keyframes ticker-scroll {            /* moving strip of text */
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+@keyframes rise {                     /* fade up into place */
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shine {                    /* gold light sweeping across text */
+    from { background-position: 100% 0; }
+    to   { background-position: -150% 0; }
+}
+
+@keyframes shimmer {
+    from { background-position: 100% 0, 0 0; }
+    to   { background-position: -150% 0, 0 0; }
+}
+
+@keyframes pulse {                    /* "live" dot */
+    0%   { box-shadow: 0 0 0 0 rgba(255, 191, 0, 0.7); }
+    100% { box-shadow: 0 0 0 14px rgba(255, 191, 0, 0); }
+}
+
+@keyframes spin {                     /* weight-plate ring */
+    to { transform: rotate(360deg); }
+}
+
+@keyframes glow {                     /* breathing gold glow on the video frame */
+    0%, 100% { box-shadow: 0 0 24px rgba(255, 191, 0, 0.25); }
+    50%      { box-shadow: 0 0 56px rgba(255, 191, 0, 0.55); }
+}
+
+@keyframes pop {
+    from { transform: scale(0.4); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+@keyframes draw {                     /* check mark drawing itself */
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes reveal {                   /* sections sliding in while scrolling */
+    from { opacity: 0; transform: translateY(48px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes grow-bar {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+}
+
+/* Scroll-driven reveals run only in browsers that support them (Chrome, Edge,
+   Safari 26+). Other browsers simply show the content with no animation. */
+@supports (animation-timeline: view()) {
+    .reveal {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 28%;
+    }
+
+    .title-bar::after {
+        animation: grow-bar linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 30%;
+    }
+}
+
+
+/* ========================================
+   10. RESPONSIVE LAYOUT (mobile first: phone styles above, wider screens below)
+   ----------------------------------------
+   Mobile first: phone styles come first, then min-width media queries at
+   768px (tablet) and 1024px (desktop), the same breakpoints as 2.5.
+======================================== */
+
+/* Phones only (below 768px): video buttons sit under the video, not on top of the logo */
+@media (max-width: 767px) {
+    .js .video-controls {
+        position: static;
+        justify-content: flex-end;
+        padding: 0.5rem;
+        background: var(--parchment);
+    }
+}
+
+/* Tablet: 768px and wider */
+@media (min-width: 768px) {
+    .brand img {
+        height: 64px;
+    }
+
+    .category-grid,
+    .product-grid,
+    .values {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .signup__inner {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer__grid {
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+    }
+
+    .field-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .product-detail,
+    .about-intro,
+    .contact-layout {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Desktop: 1024px and wider */
+@media (min-width: 1024px) {
+    .header__inner {
+        grid-template-columns: auto 1fr auto;
+        grid-template-areas: "brand nav cart";
+        padding-block: 0.6rem;
+    }
+
+    .main-nav {
+        justify-self: center;
+    }
+
+    .hero {
+        padding-block: var(--space-xl) calc(var(--space-xl) + 1rem);
+    }
+
+    .hero__grid {
+        grid-template-columns: 1fr 1.1fr;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* 3 products fill 3 columns, 4 products fill 4 */
+    .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .values {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .cart-layout,
+    .checkout-layout {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+
+/* ========================================
+   11. ACCESSIBILITY OVERRIDES FOR MOTION
+   ----------------------------------------
+   prefers-reduced-motion and the "Pause motion" switch (MDN: Media queries
+   for accessibility; WCAG 2.2.2 Pause, Stop, Hide).
+======================================== */
+
+/* "Pause motion" switch in the announcement bar: stops every looping animation */
+html:has(#motion-toggle:checked) .is-looping,
+html:has(#motion-toggle:checked) .is-looping::before,
+html:has(#motion-toggle:checked) .is-looping::after {
+    animation-play-state: paused !important;
+}
+
+/* Visitors who turn on "reduce motion" in Windows, macOS, iOS or Android get a
+   still version of the site: no loops, no sliding, everything visible at once. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    /* Still versions: the ticker shows its first message, the slogan wraps */
+    .ticker__track li:not(:first-child) {
+        display: none;
+    }
+
+    .slogan__track {
+        flex-wrap: wrap;
+        width: auto;
+    }
+
+    .slogan__track [aria-hidden="true"] {
+        display: none;
+    }
+
+    .check-badge path {
+        stroke-dashoffset: 0;
+    }
+}

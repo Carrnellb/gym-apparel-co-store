@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+        Author:  Carrnell Baskerville
+        Date:    November 21, 2026
+        Course:  SDC260 Web Interface Design - Project Milestone 2 (Style & Substance)
+        Page:    Order Confirmation (confirmation.html)
+        Purpose: Semantic HTML framework for this page of the Gym Apparel CO. store; all styling
+                 is in css/styles.css and the small enhancements are in js/main.js.
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | Gym Apparel CO.</title>
+    <meta name="description" content="Your Gym Apparel CO. order confirmation and order number.">
+    <meta name="theme-color" content="#0F0E0C">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Gym Apparel CO.">
+    <meta property="og:title" content="Order Confirmed | Gym Apparel CO.">
+    <meta property="og:description" content="Your Gym Apparel CO. order confirmation and order number.">
+    <link rel="icon" type="image/png" href="images/favicon-64.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;800&amp;display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Announcement bar: scrolling ticker and the "Pause motion" switch -->
+    <div class="promo-bar">
+        <div class="ticker" role="region" aria-label="Store announcements">
+            <ul class="ticker__track is-looping">
+                <li>Grand opening coming soon</li>
+                <li><span class="rg">G</span>ym Ball &middot; indoor size 7</li>
+                <li><span class="rg">G</span>ym Soxx compression</li>
+                <li><span class="rg">G</span>url Soxx &middot; coming soon</li>
+                <li>Embroidered logo caps</li>
+                <li>Each Rep. 1 Focus. 1 Goal.</li>
+                <!-- Second copy makes the loop seamless; screen readers skip it -->
+                <li aria-hidden="true">Grand opening coming soon</li>
+                <li aria-hidden="true"><span class="rg">G</span>ym Ball &middot; indoor size 7</li>
+                <li aria-hidden="true"><span class="rg">G</span>ym Soxx compression</li>
+                <li aria-hidden="true"><span class="rg">G</span>url Soxx &middot; coming soon</li>
+                <li aria-hidden="true">Embroidered logo caps</li>
+                <li aria-hidden="true">Each Rep. 1 Focus. 1 Goal.</li>
+            </ul>
+        </div>
+        <input type="checkbox" id="motion-toggle" class="motion-toggle__input">
+        <label for="motion-toggle" class="motion-toggle">Pause motion</label>
+    </div>
+
+    <header class="site-header">
+        <div class="container header__inner">
+            <a class="brand" href="index.html">
+                <img src="images/logo-gym-apparel-co.png" alt="Gym Apparel CO. home" width="114" height="64">
+            </a>
+            <nav class="main-nav" aria-label="Main">
+                <ul class="nav__list">
+                    <li><a href="shop.html">Shop All</a></li>
+                    <li><a href="shop.html#gym-ball"><span class="rg">G</span>ym Ball</a></li>
+                    <li><a href="shop.html#soxx">Soxx</a></li>
+                    <li><a href="shop.html#caps">Caps</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="about.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <a class="cart-link" href="cart.html">Cart <span class="cart-count" aria-hidden="true">0</span><span class="sr-only">, 0 items</span></a>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="section" aria-labelledby="page-title">
+            <div class="container confirm">
+                <svg class="check-badge" viewBox="0 0 120 120" aria-hidden="true">
+                    <circle cx="60" cy="60" r="54"></circle>
+                    <path d="M36 62 L53 78 L85 44"></path>
+                </svg>
+                <h1 id="page-title" class="enter">Order Confirmed</h1>
+                <p class="enter enter--2">Thanks for testing the <span class="rg">G</span>ym Apparel CO. demo checkout. No payment was taken.</p>
+                <p class="order-number enter enter--3">Order number: GAC-100245 (sample)</p>
+                <div class="hero__actions enter enter--4">
+                    <a class="btn btn--dark" href="index.html">Back to Home</a>
+                    <a class="btn btn--gold" href="shop.html">Keep Shopping</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer__grid">
+            <div class="footer__brand">
+                <a href="index.html"><img src="images/logo-gym-apparel-co.png" alt="Gym Apparel CO. home" width="200" height="112" loading="lazy"></a>
+                <p>Gear for the gym rat: basketballs, compression socks and embroidered caps for the ones who show up and put in the work.</p>
+            </div>
+            <nav aria-label="Shop links">
+                <h2>Shop</h2>
+                <ul>
+                    <li><a href="shop.html">Shop All</a></li>
+                    <li><a href="shop.html#gym-ball"><span class="rg">G</span>ym Ball</a></li>
+                    <li><a href="shop.html#soxx"><span class="rg">G</span>ym Soxx &amp; <span class="rg">G</span>url Soxx</a></li>
+                    <li><a href="shop.html#caps">Logo Caps</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Company links">
+                <h2>Company</h2>
+                <ul>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="about.html#contact">Contact</a></li>
+                    <li><a href="about.html#faq">FAQ</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Order links">
+                <h2>Orders</h2>
+                <ul>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="checkout.html">Checkout</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="container footer__bottom">
+            <p>&copy; 2026 <span class="rg">G</span>ym Apparel CO. LLC. Demo storefront built for SDC260. Not open for orders; prices shown are samples.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

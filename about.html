@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+        Author:  Carrnell Baskerville
+        Date:    November 21, 2026
+        Course:  SDC260 Web Interface Design - Project Milestone 2 (Style & Substance)
+        Page:    About / Contact (about.html)
+        Purpose: Semantic HTML framework for this page of the Gym Apparel CO. store; all styling
+                 is in css/styles.css and the small enhancements are in js/main.js.
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story & Contact | Gym Apparel CO.</title>
+    <meta name="description" content="The story behind Gym Apparel CO. and the gym rat logo, plus how to contact us.">
+    <meta name="theme-color" content="#0F0E0C">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Gym Apparel CO.">
+    <meta property="og:title" content="Our Story & Contact | Gym Apparel CO.">
+    <meta property="og:description" content="The story behind Gym Apparel CO. and the gym rat logo, plus how to contact us.">
+    <link rel="icon" type="image/png" href="images/favicon-64.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;800&amp;display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Announcement bar: scrolling ticker and the "Pause motion" switch -->
+    <div class="promo-bar">
+        <div class="ticker" role="region" aria-label="Store announcements">
+            <ul class="ticker__track is-looping">
+                <li>Grand opening coming soon</li>
+                <li><span class="rg">G</span>ym Ball &middot; indoor size 7</li>
+                <li><span class="rg">G</span>ym Soxx compression</li>
+                <li><span class="rg">G</span>url Soxx &middot; coming soon</li>
+                <li>Embroidered logo caps</li>
+                <li>Each Rep. 1 Focus. 1 Goal.</li>
+                <!-- Second copy makes the loop seamless; screen readers skip it -->
+                <li aria-hidden="true">Grand opening coming soon</li>
+                <li aria-hidden="true"><span class="rg">G</span>ym Ball &middot; indoor size 7</li>
+                <li aria-hidden="true"><span class="rg">G</span>ym Soxx compression</li>
+                <li aria-hidden="true"><span class="rg">G</span>url Soxx &middot; coming soon</li>
+                <li aria-hidden="true">Embroidered logo caps</li>
+                <li aria-hidden="true">Each Rep. 1 Focus. 1 Goal.</li>
+            </ul>
+        </div>
+        <input type="checkbox" id="motion-toggle" class="motion-toggle__input">
+        <label for="motion-toggle" class="motion-toggle">Pause motion</label>
+    </div>
+
+    <header class="site-header">
+        <div class="container header__inner">
+            <a class="brand" href="index.html">
+                <img src="images/logo-gym-apparel-co.png" alt="Gym Apparel CO. home" width="114" height="64">
+            </a>
+            <nav class="main-nav" aria-label="Main">
+                <ul class="nav__list">
+                    <li><a href="shop.html">Shop All</a></li>
+                    <li><a href="shop.html#gym-ball"><span class="rg">G</span>ym Ball</a></li>
+                    <li><a href="shop.html#soxx">Soxx</a></li>
+                    <li><a href="shop.html#caps">Caps</a></li>
+                    <li><a href="about.html" aria-current="page">About</a></li>
+                    <li><a href="about.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <a class="cart-link" href="cart.html">Cart <span class="cart-count" aria-hidden="true">0</span><span class="sr-only">, 0 items</span></a>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-banner" aria-labelledby="page-title">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                    <li><a href="index.html">Home</a></li>
+                    <li><span aria-current="page">About</span></li>
+                    </ol>
+                </nav>
+                <h1 id="page-title" class="enter">Our Story</h1>
+                <p class="enter enter--2">Built around the gym rat: the one who shows up and puts in the work.</p>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="story-title">
+            <div class="container about-intro">
+                <div class="reveal">
+                    <h2 id="story-title" class="title-bar">Who We Are</h2>
+                    <p><span class="rg">G</span>ym Apparel CO. LLC is an athletic brand founded in 2022. Everything starts with the gym rat on our logo: a rat lifting a weight plate, because the people we make gear for never skip a session.</p>
+                    <p>We make three things and we make them with intent: the <span class="rg">G</span>ym Ball for indoor courts, <span class="rg">G</span>ym Soxx compression socks, and embroidered logo caps. <span class="rg">G</span>url Soxx for women is on the way.</p>
+                </div>
+                <figure class="logo-plate reveal">
+                    <img src="images/logo-gym-apparel-co.png" alt="Gym Apparel CO. logo: a gym rat lifting a weight plate above the wordmark" width="760" height="425" loading="lazy">
+                </figure>
+            </div>
+        </section>
+
+        <section class="section section--alt" aria-labelledby="values-title">
+            <div class="container">
+                <h2 id="values-title" class="title-bar reveal">What We Stand For</h2>
+                <ul class="values">
+                    <li class="reveal"><article class="value-card"><p class="num" aria-hidden="true">01</p><h3>Each Rep</h3><p>Progress is built one rep at a time. Our gear is made for the work, not just the photo.</p></article></li>
+                    <li class="reveal"><article class="value-card"><p class="num" aria-hidden="true">02</p><h3>1 Focus</h3><p>A short list of products, done properly, instead of a little of everything.</p></article></li>
+                    <li class="reveal"><article class="value-card"><p class="num" aria-hidden="true">03</p><h3>1 Goal</h3><p>Show up, put in the work, and look like you mean it.</p></article></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="contact" class="section" aria-labelledby="contact-title">
+            <div class="container contact-layout">
+                <div class="reveal">
+                    <h2 id="contact-title" class="title-bar">Contact Us</h2>
+                    <p>Questions about products, team orders or the grand opening? Send a message and we'll get back to you.</p>
+                    <p>Email and social links will be posted at launch.</p>
+                </div>
+                <form class="reveal" action="#" method="post" data-demo-form
+                      data-success="Thanks! Your message was received. (Demo only: nothing was sent.)">
+                    <fieldset>
+                        <legend>Send a message</legend>
+                        <div class="field">
+                            <label for="c-name">Name</label>
+                            <input id="c-name" name="name" type="text" autocomplete="name" required>
+                        </div>
+                        <div class="field">
+                            <label for="c-email">Email</label>
+                            <input id="c-email" name="email" type="email" autocomplete="email" required>
+                        </div>
+                        <div class="field">
+                            <label for="c-topic">Topic</label>
+                            <select id="c-topic" name="topic">
+                                <option>Product question</option>
+                                <option>Team or bulk order</option>
+                                <option>Grand opening</option>
+                                <option>Something else</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="c-message">Message</label>
+                            <textarea id="c-message" name="message" required></textarea>
+                        </div>
+                        <button class="btn btn--gold" type="submit">Send Message</button>
+                        <p class="form-status" role="status" aria-live="polite"></p>
+                    </fieldset>
+                </form>
+            </div>
+        </section>
+
+        <section id="faq" class="section section--alt" aria-labelledby="faq-title">
+            <div class="container">
+                <h2 id="faq-title" class="title-bar reveal">FAQ</h2>
+                <div class="reveal">
+                    <details>
+                        <summary>When does the store open?</summary>
+                        <p>The grand opening date goes to the email list first. Sign up on the homepage to hear about it.</p>
+                    </details>
+                    <details>
+                        <summary>Are the prices final?</summary>
+                        <p>No. Prices on this demo site are samples and will be confirmed at launch.</p>
+                    </details>
+                    <details>
+                        <summary>Do you take team orders?</summary>
+                        <p>Yes. Choose "Team or bulk order" in the contact form and tell us what you need.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer__grid">
+            <div class="footer__brand">
+                <a href="index.html"><img src="images/logo-gym-apparel-co.png" alt="Gym Apparel CO. home" width="200" height="112" loading="lazy"></a>
+                <p>Gear for the gym rat: basketballs, compression socks and embroidered caps for the ones who show up and put in the work.</p>
+            </div>
+            <nav aria-label="Shop links">
+                <h2>Shop</h2>
+                <ul>
+                    <li><a href="shop.html">Shop All</a></li>
+                    <li><a href="shop.html#gym-ball"><span class="rg">G</span>ym Ball</a></li>
+                    <li><a href="shop.html#soxx"><span class="rg">G</span>ym Soxx &amp; <span class="rg">G</span>url Soxx</a></li>
+                    <li><a href="shop.html#caps">Logo Caps</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Company links">
+                <h2>Company</h2>
+                <ul>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="about.html#contact">Contact</a></li>
+                    <li><a href="about.html#faq">FAQ</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Order links">
+                <h2>Orders</h2>
+                <ul>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="checkout.html">Checkout</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="container footer__bottom">
+            <p>&copy; 2026 <span class="rg">G</span>ym Apparel CO. LLC. Demo storefront built for SDC260. Not open for orders; prices shown are samples.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

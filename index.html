@@ -2,25 +2,307 @@
 <html lang="en">
 <head>
     <!--
-        Author: Carrnell Baskerville
-        Date: November 15, 2026
-        Purpose: Initial home page file for the Gym Apparel CO. online store
-                 (SDC260 Project - Blueprints to Browsers). This placeholder
-                 will be built out into the Store Homepage in Milestone 2.
+        Author:  Carrnell Baskerville
+        Date:    November 21, 2026
+        Course:  SDC260 Web Interface Design - Project Milestone 2 (Style & Substance)
+        Page:    Store Homepage (index.html)
+        Purpose: Semantic HTML framework for this page of the Gym Apparel CO. store; all styling
+                 is in css/styles.css and the small enhancements are in js/main.js.
     -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gym Apparel CO. | Gear for the Gym Rat</title>
+    <meta name="description" content="Gym Apparel CO. makes basketballs, compression socks and embroidered caps for the ones who show up and put in the work. Grand opening coming soon.">
+    <meta name="theme-color" content="#0F0E0C">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Gym Apparel CO.">
+    <meta property="og:title" content="Gym Apparel CO. | Gear for the Gym Rat">
+    <meta property="og:description" content="Gym Apparel CO. makes basketballs, compression socks and embroidered caps for the ones who show up and put in the work. Grand opening coming soon.">
+    <link rel="icon" type="image/png" href="images/favicon-64.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;800&amp;display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/main.js" defer></script>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
-    <header>
-        <h1>Gym Apparel CO.</h1>
-        <p>Gear for the gym rat. Store coming soon.</p>
+    <!-- Announcement bar: scrolling ticker and the "Pause motion" switch -->
+    <div class="promo-bar">
+        <div class="ticker" role="region" aria-label="Store announcements">
+            <ul class="ticker__track is-looping">
+                <li>Grand opening coming soon</li>
+                <li><span class="rg">G</span>ym Ball &middot; indoor size 7</li>
+                <li><span class="rg">G</span>ym Soxx compression</li>
+                <li><span class="rg">G</span>url Soxx &middot; coming soon</li>
+                <li>Embroidered logo caps</li>
+                <li>Each Rep. 1 Focus. 1 Goal.</li>
+                <!-- Second copy makes the loop seamless; screen readers skip it -->
+                <li aria-hidden="true">Grand opening coming soon</li>
+                <li aria-hidden="true"><span class="rg">G</span>ym Ball &middot; indoor size 7</li>
+                <li aria-hidden="true"><span class="rg">G</span>ym Soxx compression</li>
+                <li aria-hidden="true"><span class="rg">G</span>url Soxx &middot; coming soon</li>
+                <li aria-hidden="true">Embroidered logo caps</li>
+                <li aria-hidden="true">Each Rep. 1 Focus. 1 Goal.</li>
+            </ul>
+        </div>
+        <input type="checkbox" id="motion-toggle" class="motion-toggle__input">
+        <label for="motion-toggle" class="motion-toggle">Pause motion</label>
+    </div>
+
+    <header class="site-header">
+        <div class="container header__inner">
+            <a class="brand" href="index.html">
+                <img src="images/logo-gym-apparel-co.png" alt="Gym Apparel CO. home" width="114" height="64">
+            </a>
+            <nav class="main-nav" aria-label="Main">
+                <ul class="nav__list">
+                    <li><a href="shop.html">Shop All</a></li>
+                    <li><a href="shop.html#gym-ball"><span class="rg">G</span>ym Ball</a></li>
+                    <li><a href="shop.html#soxx">Soxx</a></li>
+                    <li><a href="shop.html#caps">Caps</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="about.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <a class="cart-link" href="cart.html">Cart <span class="cart-count" aria-hidden="true">0</span><span class="sr-only">, 0 items</span></a>
+        </div>
     </header>
 
-    <footer>
-        <p>&copy; 2026 Gym Apparel CO. LLC</p>
+    <main id="main">
+
+        <!-- HERO: headline, buttons and the logo animation -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container hero__grid">
+                <div class="hero__copy">
+                    <p class="eyebrow enter"><span class="pulse-dot is-looping" aria-hidden="true"></span>Grand opening coming soon</p>
+                    <h1 id="hero-title" class="enter enter--2">
+                        <span class="line">Built for the</span>
+                        <span class="line shine is-looping"><span class="rg">G</span>ym Rat.</span>
+                    </h1>
+                    <p class="hero__lead enter enter--3">Basketballs, compression socks and embroidered caps for the ones who show up and put in the work. Every rep, every day.</p>
+                    <div class="hero__actions enter enter--4">
+                        <a class="btn btn--gold" href="shop.html">Shop Now</a>
+                        <a class="btn btn--outline" href="about.html">Our Story</a>
+                    </div>
+                </div>
+
+                <div class="hero__media enter enter--5">
+                    <div class="plate-ring is-looping" aria-hidden="true"></div>
+                    <figure class="video-frame is-looping">
+                        <!--
+                            REMINDER - REPLACE BEFORE LAUNCH:
+                            This logo animation still carries its original soundtrack (a commercial
+                            powerlifting track and a movie clip). It is allowed only on this unpublished
+                            course prototype. Replace it with original or licensed audio before the
+                            Gym Apparel CO. site goes live.
+                        -->
+                        <video class="hero-video" controls muted playsinline preload="metadata"
+                               poster="images/logo-animation-poster.jpg" width="1280" height="720"
+                               aria-describedby="video-desc">
+                            <source src="media/logo-animation.mp4" type="video/mp4">
+                        </video>
+                        <figcaption id="video-desc" class="sr-only">Logo animation: a gold weight plate rolls in, the gym rat lifts it, and the Gym Apparel CO. wordmark assembles underneath.</figcaption>
+                        <div class="video-controls">
+                            <button type="button" class="video-btn" data-video="play">Pause</button>
+                            <button type="button" class="video-btn" data-video="sound">Sound on</button>
+                        </div>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kinetic slogan band -->
+        <div class="slogan-band" role="region" aria-label="Brand motto">
+            <ul class="slogan__track is-looping">
+                <li>Each Rep.</li>
+                <li>1 Focus.</li>
+                <li>1 Goal.</li>
+                <li>Gear that shows up like you do.</li>
+                <li aria-hidden="true">Each Rep.</li>
+                <li aria-hidden="true">1 Focus.</li>
+                <li aria-hidden="true">1 Goal.</li>
+                <li aria-hidden="true">Gear that shows up like you do.</li>
+            </ul>
+        </div>
+
+        <!-- CATEGORY CARDS -->
+        <section class="section" aria-labelledby="lines-title">
+            <div class="container">
+                <div class="section__head reveal">
+                    <h2 id="lines-title" class="title-bar">Shop by Line</h2>
+                    <p>Four lines, one standard: gear that keeps up with your training.</p>
+                </div>
+                <ul class="category-grid">
+                    <li class="reveal">
+                        <a class="category-card" href="shop.html#gym-ball">
+                            <img src="images/gym-ball-black.jpg" alt="Black Gym Ball basketball with the gold gym rat logo" width="700" height="700" loading="lazy">
+                            <div class="category-card__label">
+                                <h3><span class="rg">G</span>ym Ball</h3>
+                                <span>Shop basketballs</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="reveal">
+                        <a class="category-card" href="shop.html#soxx">
+                            <img src="images/gym-soxx-embroidery.jpg" alt="Black and white Gym Soxx cuffs with the embroidered gym rat" width="720" height="900" loading="lazy">
+                            <div class="category-card__label">
+                                <h3><span class="rg">G</span>ym Soxx</h3>
+                                <span>Shop compression</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="reveal">
+                        <a class="category-card" href="shop.html#soxx">
+                            <div class="placeholder-tile is-looping" aria-hidden="true"><strong><span class="rg">G</span>url Soxx</strong><small>Coming soon</small></div>
+                            <div class="category-card__label">
+                                <h3><span class="rg">G</span>url Soxx</h3>
+                                <span>Coming soon</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="reveal">
+                        <a class="category-card" href="shop.html#caps">
+                            <img src="images/caps-group.jpg" alt="Stack of black snapback caps with the embroidered gym rat" width="800" height="800" loading="lazy">
+                            <div class="category-card__label">
+                                <h3>Logo Caps</h3>
+                                <span>Shop caps</span>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- FEATURED PRODUCTS -->
+        <section class="section section--alt" aria-labelledby="featured-title">
+            <div class="container">
+                <div class="section__head reveal">
+                    <h2 id="featured-title" class="title-bar">Featured Gear</h2>
+                    <p>Sample prices shown. Orders open at the grand opening.</p>
+                </div>
+                <ul class="product-grid">
+                    <li class="reveal">
+                        <article class="product-card">
+                            <div class="product-card__media"><span class="badge">New</span>
+                                <img src="images/gym-ball-black.jpg" alt="Black Gym Ball basketball with the gold gym rat logo and wordmark" width="700" height="700" loading="lazy">
+                            </div>
+                            <div class="product-card__body">
+                                <h3><a href="product.html"><span class="rg">G</span>ym Ball &mdash; Black &amp; Gold</a></h3>
+                                <p class="product-card__meta">Indoor size 7 (29.5 in.)</p>
+                                <p class="price">$49.99</p>
+                            </div>
+                        </article>
+                    </li>
+                    <li class="reveal">
+                        <article class="product-card">
+                            <div class="product-card__media">
+                                <img src="images/gym-ball-original.jpg" alt="Orange Gym Ball basketball with the black gym rat logo" width="500" height="500" loading="lazy">
+                            </div>
+                            <div class="product-card__body">
+                                <h3><a href="product.html"><span class="rg">G</span>ym Ball &mdash; Classic Orange</a></h3>
+                                <p class="product-card__meta">Indoor size 7 (29.5 in.)</p>
+                                <p class="price">$49.99</p>
+                            </div>
+                        </article>
+                    </li>
+                    <li class="reveal">
+                        <article class="product-card">
+                            <div class="product-card__media"><span class="badge">Compression</span>
+                                <img src="images/gym-soxx-black.jpg" alt="Pair of black and grey Gym Soxx compression socks" width="720" height="800" loading="lazy">
+                            </div>
+                            <div class="product-card__body">
+                                <h3><a href="product.html"><span class="rg">G</span>ym Soxx Compression &mdash; Black/Grey</a></h3>
+                                <p class="product-card__meta">Mid-calf, men's and unisex</p>
+                                <p class="price">$17.99</p>
+                            </div>
+                        </article>
+                    </li>
+                    <li class="reveal">
+                        <article class="product-card">
+                            <div class="product-card__media">
+                                <img src="images/gym-soxx-white.jpg" alt="Pair of white and grey Gym Soxx compression socks with a gold rat logo" width="720" height="800" loading="lazy">
+                            </div>
+                            <div class="product-card__body">
+                                <h3><a href="product.html"><span class="rg">G</span>ym Soxx Compression &mdash; White/Grey</a></h3>
+                                <p class="product-card__meta">Mid-calf, men's and unisex</p>
+                                <p class="price">$17.99</p>
+                            </div>
+                        </article>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- BRAND STORY BAND -->
+        <section class="story-band section" aria-labelledby="story-title">
+            <div class="container reveal">
+                <p class="eyebrow">Our motto</p>
+                <h2 id="story-title">
+                    <span class="word">Each Rep.</span>
+                    <span class="word word--gold">1 Focus.</span>
+                    <span class="word">1 Goal.</span>
+                </h2>
+                <p><span class="rg">G</span>ym Apparel CO. is built around the gym rat: the one who shows up early, stays late and puts in the work. Our gear is made to keep up.</p>
+                <a class="btn btn--gold" href="about.html">Read Our Story</a>
+            </div>
+        </section>
+
+        <!-- EMAIL SIGN-UP -->
+        <section class="signup section" aria-labelledby="signup-title">
+            <div class="container signup__inner">
+                <div class="reveal">
+                    <h2 id="signup-title">Get Early Access</h2>
+                    <p>Be first to hear when the grand opening drops, plus new colorways and restocks.</p>
+                </div>
+                <form class="signup-form reveal" action="#" method="post" data-demo-form
+                      data-success="You're on the list. (Demo only: nothing was sent.)">
+                    <label for="signup-email">Email address</label>
+                    <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                    <button class="btn btn--dark" type="submit">Join the List</button>
+                    <p class="form-status" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer__grid">
+            <div class="footer__brand">
+                <a href="index.html"><img src="images/logo-gym-apparel-co.png" alt="Gym Apparel CO. home" width="200" height="112" loading="lazy"></a>
+                <p>Gear for the gym rat: basketballs, compression socks and embroidered caps for the ones who show up and put in the work.</p>
+            </div>
+            <nav aria-label="Shop links">
+                <h2>Shop</h2>
+                <ul>
+                    <li><a href="shop.html">Shop All</a></li>
+                    <li><a href="shop.html#gym-ball"><span class="rg">G</span>ym Ball</a></li>
+                    <li><a href="shop.html#soxx"><span class="rg">G</span>ym Soxx &amp; <span class="rg">G</span>url Soxx</a></li>
+                    <li><a href="shop.html#caps">Logo Caps</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Company links">
+                <h2>Company</h2>
+                <ul>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="about.html#contact">Contact</a></li>
+                    <li><a href="about.html#faq">FAQ</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Order links">
+                <h2>Orders</h2>
+                <ul>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="checkout.html">Checkout</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="container footer__bottom">
+            <p>&copy; 2026 <span class="rg">G</span>ym Apparel CO. LLC. Demo storefront built for SDC260. Not open for orders; prices shown are samples.</p>
+        </div>
     </footer>
 
 </body>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+        Author:  Carrnell Baskerville
+        Date:    November 21, 2026
+        Course:  SDC260 Web Interface Design - Project Milestone 2 (Style & Substance)
+        Page:    Cart (cart.html)
+        Purpose: Semantic HTML framework for this page of the Gym Apparel CO. store; all styling
+                 is in css/styles.css and the small enhancements are in js/main.js.
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Gym Apparel CO.</title>
+    <meta name="description" content="Review the items in your Gym Apparel CO. cart before checkout.">
+    <meta name="theme-color" content="#0F0E0C">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Gym Apparel CO.">
+    <meta property="og:title" content="Your Cart | Gym Apparel CO.">
+    <meta property="og:description" content="Review the items in your Gym Apparel CO. cart before checkout.">
+    <link rel="icon" type="image/png" href="images/favicon-64.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;800&amp;display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Announcement bar: scrolling ticker and the "Pause motion" switch -->
+    <div class="promo-bar">
+        <div class="ticker" role="region" aria-label="Store announcements">
+            <ul class="ticker__track is-looping">
+                <li>Grand opening coming soon</li>
+                <li><span class="rg">G</span>ym Ball &middot; indoor size 7</li>
+                <li><span class="rg">G</span>ym Soxx compression</li>
+                <li><span class="rg">G</span>url Soxx &middot; coming soon</li>
+                <li>Embroidered logo caps</li>
+                <li>Each Rep. 1 Focus. 1 Goal.</li>
+                <!-- Second copy makes the loop seamless; screen readers skip it -->
+                <li aria-hidden="true">Grand opening coming soon</li>
+                <li aria-hidden="true"><span class="rg">G</span>ym Ball &middot; indoor size 7</li>
+                <li aria-hidden="true"><span class="rg">G</span>ym Soxx compression</li>
+                <li aria-hidden="true"><span class="rg">G</span>url Soxx &middot; coming soon</li>
+                <li aria-hidden="true">Embroidered logo caps</li>
+                <li aria-hidden="true">Each Rep. 1 Focus. 1 Goal.</li>
+            </ul>
+        </div>
+        <input type="checkbox" id="motion-toggle" class="motion-toggle__input">
+        <label for="motion-toggle" class="motion-toggle">Pause motion</label>
+    </div>
+
+    <header class="site-header">
+        <div class="container header__inner">
+            <a class="brand" href="index.html">
+                <img src="images/logo-gym-apparel-co.png" alt="Gym Apparel CO. home" width="114" height="64">
+            </a>
+            <nav class="main-nav" aria-label="Main">
+                <ul class="nav__list">
+                    <li><a href="shop.html">Shop All</a></li>
+                    <li><a href="shop.html#gym-ball"><span class="rg">G</span>ym Ball</a></li>
+                    <li><a href="shop.html#soxx">Soxx</a></li>
+                    <li><a href="shop.html#caps">Caps</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="about.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <a class="cart-link" href="cart.html" aria-current="page">Cart <span class="cart-count" aria-hidden="true">0</span><span class="sr-only">, 0 items</span></a>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-banner" aria-labelledby="page-title">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                    <li><a href="index.html">Home</a></li>
+                    <li><span aria-current="page">Cart</span></li>
+                    </ol>
+                </nav>
+                <h1 id="page-title" class="enter">Your Cart</h1>
+                <p class="enter enter--2">Review your items before checkout.</p>
+            </div>
+        </section>
+
+        <section class="section" aria-label="Cart contents">
+            <div class="container cart-layout">
+                <div class="reveal">
+                    <p class="notice"><strong>Preview:</strong> sample items are shown to test the layout. The working cart arrives in Milestone 4.</p>
+                    <div class="table-wrap" role="region" aria-label="Cart items" tabindex="0">
+                    <table class="cart-table">
+                        <caption>Items in your cart (sample data)</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Product</th>
+                                <th scope="col">Price</th>
+                                <th scope="col">Quantity</th>
+                                <th scope="col">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">
+                                    <div class="cart-item">
+                                        <img src="images/gym-ball-black.jpg" alt="" width="64" height="64">
+                                        <span><span class="rg">G</span>ym Ball &mdash; Black &amp; Gold<br><small>Size 7</small></span>
+                                    </div>
+                                </th>
+                                <td>$49.99</td>
+                                <td><label class="sr-only" for="qty-1">Quantity for Gym Ball Black and Gold</label><input id="qty-1" type="number" min="1" max="10" value="1"></td>
+                                <td>$49.99</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">
+                                    <div class="cart-item">
+                                        <img src="images/gym-soxx-black.jpg" alt="" width="64" height="64">
+                                        <span><span class="rg">G</span>ym Soxx Compression &mdash; Black/Grey<br><small>Size L</small></span>
+                                    </div>
+                                </th>
+                                <td>$17.99</td>
+                                <td><label class="sr-only" for="qty-2">Quantity for Gym Soxx Compression Black and Grey</label><input id="qty-2" type="number" min="1" max="10" value="2"></td>
+                                <td>$35.98</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+
+                <aside class="summary-card reveal" aria-labelledby="summary-title">
+                    <h2 id="summary-title">Order Summary</h2>
+                    <dl>
+                        <dt>Subtotal (3 items)</dt>
+                        <dd>$85.97</dd>
+                        <dt>Shipping</dt>
+                        <dd>At checkout</dd>
+                        <dt class="total">Estimated total</dt>
+                        <dd class="total">$85.97</dd>
+                    </dl>
+                    <a class="btn btn--gold btn--block" href="checkout.html">Proceed to Checkout</a>
+                    <p><a href="shop.html">Continue shopping</a></p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer__grid">
+            <div class="footer__brand">
+                <a href="index.html"><img src="images/logo-gym-apparel-co.png" alt="Gym Apparel CO. home" width="200" height="112" loading="lazy"></a>
+                <p>Gear for the gym rat: basketballs, compression socks and embroidered caps for the ones who show up and put in the work.</p>
+            </div>
+            <nav aria-label="Shop links">
+                <h2>Shop</h2>
+                <ul>
+                    <li><a href="shop.html">Shop All</a></li>
+                    <li><a href="shop.html#gym-ball"><span class="rg">G</span>ym Ball</a></li>
+                    <li><a href="shop.html#soxx"><span class="rg">G</span>ym Soxx &amp; <span class="rg">G</span>url Soxx</a></li>
+                    <li><a href="shop.html#caps">Logo Caps</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Company links">
+                <h2>Company</h2>
+                <ul>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="about.html#contact">Contact</a></li>
+                    <li><a href="about.html#faq">FAQ</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Order links">
+                <h2>Orders</h2>
+                <ul>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="checkout.html">Checkout</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="container footer__bottom">
+            <p>&copy; 2026 <span class="rg">G</span>ym Apparel CO. LLC. Demo storefront built for SDC260. Not open for orders; prices shown are samples.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
