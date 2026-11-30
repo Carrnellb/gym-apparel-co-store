@@ -3,8 +3,8 @@
 <head>
     <!--
         Author:  Carrnell Baskerville
-        Date:    November 29, 2026
-        Course:  SDC260 Web Interface Design - Project 3.6 (Make It Click)
+        Date:    November 21, 2026
+        Course:  SDC260 Web Interface Design - Project Milestone 2 (Style & Substance)
         Page:    Shop (shop.html)
         Purpose: Semantic HTML framework for this page of the Gym Apparel CO. store; all styling
                  is in css/styles.css and the small enhancements are in js/main.js.
@@ -24,9 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;800&amp;display=swap">
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/make-it-click.css">
     <script src="js/main.js" defer></script>
-    <script src="js/make-it-click.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -89,18 +87,143 @@
 
         <section class="section" aria-label="Products">
             <div class="container">
-                <!-- Coupon box: JavaScript checks the code and updates every price below -->
-                <div class="coupon-box reveal">
-                    <div class="field">
-                        <label for="coupon">Have a coupon code?</label>
-                        <input id="coupon" name="coupon" type="text" autocomplete="off" placeholder="GRANDOPENING15">
-                    </div>
-                    <button id="apply-coupon" class="btn btn--gold" type="button">Apply</button>
-                    <p id="coupon-status" class="coupon-status" role="status" aria-live="polite"></p>
-                </div>
+                <nav class="filter-nav reveal" aria-label="Product lines">
+                    <ul>
+                        <li><a href="#gym-ball"><span class="rg">G</span>ym Ball</a></li>
+                        <li><a href="#soxx">Soxx</a></li>
+                        <li><a href="#caps">Caps</a></li>
+                    </ul>
+                </nav>
 
-                <!-- Product grid: built by the loop in js/make-it-click.js (10 products) -->
-                <ul id="product-list" class="product-grid" aria-label="All products"></ul>
+                <section id="gym-ball" class="shop-section" aria-labelledby="ball-title">
+                    <h2 id="ball-title" class="title-bar"><span class="rg">G</span>ym Ball</h2>
+                    <ul class="product-grid">
+                    <li class="reveal">
+                        <article class="product-card">
+                            <div class="product-card__media"><span class="badge">New</span>
+                                <img src="images/gym-ball-black.jpg" alt="Black Gym Ball basketball with the gold gym rat logo and wordmark" width="700" height="700" loading="lazy">
+                            </div>
+                            <div class="product-card__body">
+                                <h3><a href="product.html"><span class="rg">G</span>ym Ball &mdash; Black &amp; Gold</a></h3>
+                                <p class="product-card__meta">Indoor size 7 (29.5 in.)</p>
+                                <p class="price">$49.99</p>
+                            </div>
+                        </article>
+                    </li>
+                    <li class="reveal">
+                        <article class="product-card">
+                            <div class="product-card__media">
+                                <img src="images/gym-ball-original.jpg" alt="Orange Gym Ball basketball with the black gym rat logo" width="500" height="500" loading="lazy">
+                            </div>
+                            <div class="product-card__body">
+                                <h3><a href="product.html"><span class="rg">G</span>ym Ball &mdash; Classic Orange</a></h3>
+                                <p class="product-card__meta">Indoor size 7 (29.5 in.)</p>
+                                <p class="price">$49.99</p>
+                            </div>
+                        </article>
+                    </li>
+                    <li class="reveal">
+                        <article class="product-card">
+                            <div class="product-card__media">
+                                <div class="placeholder-tile is-looping" aria-hidden="true"><strong><span class="rg">G</span>ym Ball</strong><small>Photo coming soon</small></div>
+                            </div>
+                            <div class="product-card__body">
+                                <h3><a href="product.html"><span class="rg">G</span>ym Ball &mdash; The Black Claw</a></h3>
+                                <p class="product-card__meta">Indoor size 7 (29.5 in.)</p>
+                                <p class="price">$49.99</p>
+                            </div>
+                        </article>
+                    </li>
+                    </ul>
+                </section>
+
+                <section id="soxx" class="shop-section" aria-labelledby="soxx-title">
+                    <h2 id="soxx-title" class="title-bar">Soxx</h2>
+                    <figure class="feature-strip reveal">
+                        <img src="images/gym-soxx-embroidery-wide.jpg" alt="Close-up of black and white Gym Soxx cuffs, each with the embroidered gym rat" width="1200" height="720" loading="lazy">
+                        <figcaption>The embroidered gym rat rides on every pair, in black or white.</figcaption>
+                    </figure>
+                    <ul class="product-grid">
+                    <li class="reveal">
+                        <article class="product-card">
+                            <div class="product-card__media"><span class="badge">Compression</span>
+                                <img src="images/gym-soxx-black.jpg" alt="Pair of black and grey Gym Soxx compression socks" width="720" height="800" loading="lazy">
+                            </div>
+                            <div class="product-card__body">
+                                <h3><a href="product.html"><span class="rg">G</span>ym Soxx Compression &mdash; Black/Grey</a></h3>
+                                <p class="product-card__meta">Mid-calf, men's and unisex</p>
+                                <p class="price">$17.99</p>
+                            </div>
+                        </article>
+                    </li>
+                    <li class="reveal">
+                        <article class="product-card">
+                            <div class="product-card__media">
+                                <img src="images/gym-soxx-white.jpg" alt="Pair of white and grey Gym Soxx compression socks with a gold rat logo" width="720" height="800" loading="lazy">
+                            </div>
+                            <div class="product-card__body">
+                                <h3><a href="product.html"><span class="rg">G</span>ym Soxx Compression &mdash; White/Grey</a></h3>
+                                <p class="product-card__meta">Mid-calf, men's and unisex</p>
+                                <p class="price">$17.99</p>
+                            </div>
+                        </article>
+                    </li>
+                    <li class="reveal">
+                        <article class="product-card">
+                            <div class="product-card__media">
+                                <div class="placeholder-tile is-looping" aria-hidden="true"><strong><span class="rg">G</span>url Soxx</strong><small>Photo coming soon</small></div>
+                            </div>
+                            <div class="product-card__body">
+                                <h3><a href="product.html"><span class="rg">G</span>url Soxx &mdash; Women's Athletic</a></h3>
+                                <p class="product-card__meta">Coming soon</p>
+                                <p class="price">Price TBA</p>
+                            </div>
+                        </article>
+                    </li>
+                    </ul>
+                </section>
+
+                <section id="caps" class="shop-section" aria-labelledby="caps-title">
+                    <h2 id="caps-title" class="title-bar">Logo Caps</h2>
+                    <ul class="product-grid">
+                    <li class="reveal">
+                        <article class="product-card">
+                            <div class="product-card__media">
+                                <img src="images/caps-group.jpg" alt="Stack of black flat-brim snapback caps with the embroidered gym rat" width="800" height="800" loading="lazy">
+                            </div>
+                            <div class="product-card__body">
+                                <h3><a href="product.html">Logo Snapback &mdash; Black</a></h3>
+                                <p class="product-card__meta">Flat brim, embroidered rat front</p>
+                                <p class="price">$29.99</p>
+                            </div>
+                        </article>
+                    </li>
+                    <li class="reveal">
+                        <article class="product-card">
+                            <div class="product-card__media">
+                                <img src="images/cap-black-gold.jpg" alt="Black curved-brim cap with gold embroidery" width="800" height="600" loading="lazy">
+                            </div>
+                            <div class="product-card__body">
+                                <h3><a href="product.html">Curved-Brim Cap &mdash; Black/Gold</a></h3>
+                                <p class="product-card__meta">Gold embroidery, adjustable</p>
+                                <p class="price">$29.99</p>
+                            </div>
+                        </article>
+                    </li>
+                    <li class="reveal">
+                        <article class="product-card">
+                            <div class="product-card__media">
+                                <div class="placeholder-tile is-looping" aria-hidden="true"><strong>Trucker</strong><small>Photo coming soon</small></div>
+                            </div>
+                            <div class="product-card__body">
+                                <h3><a href="product.html">Trucker Hat &mdash; Black</a></h3>
+                                <p class="product-card__meta">Mesh back, snap closure</p>
+                                <p class="price">$29.99</p>
+                            </div>
+                        </article>
+                    </li>
+                    </ul>
+                </section>
             </div>
         </section>
     </main>
