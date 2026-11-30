@@ -1,7 +1,7 @@
 /*
     Author:  Carrnell Baskerville
-    Date:    November 21, 2026
-    Course:  SDC260 Web Interface Design - Project Milestone 2 (Style & Substance)
+    Date:    November 29, 2026 (last updated)
+    Course:  SDC260 Web Interface Design - Project 3.6 Make It Click (Milestone 3)
     Purpose: External stylesheet for the Gym Apparel CO. online store. It applies the brand
              theme from Milestone 1 (colors, fonts, reversed G), lays out every page with
              Flexbox and CSS Grid, switches layouts with mobile-first media queries, and adds
@@ -16,6 +16,7 @@
     Sections:  1 Design tokens   2 Base styles   3 Utilities   4 Header and navigation
                5 Buttons   6 Homepage   7 Inner pages   8 Footer   9 Motion
               10 Responsive layout   11 Accessibility overrides for motion
+              12 Milestone 3: product grid from JavaScript, coupons, form validation
 */
 
 
@@ -1766,4 +1767,142 @@ html:has(#motion-toggle:checked) .is-looping::after {
     .check-badge path {
         stroke-dashoffset: 0;
     }
+}
+
+
+/* ========================================
+   12. MILESTONE 3: JAVASCRIPT PRODUCT GRID, COUPONS, FORM VALIDATION
+   ----------------------------------------
+   Added for Project 3.6 Make It Click. The product cards are built by
+   js/store.js; these rules style the coupon box, filter buttons, sale
+   prices and the validation messages.
+======================================== */
+
+/* Responsive product grid: as many 220px columns as fit (1 on phones, 4 on desktops) */
+.product-grid--js {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.product-card__line {
+    margin: 0 0 0.25rem;
+    color: var(--deep-gold, #7A5A00);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.product-count {
+    margin: 0.5rem 0 1rem;
+    font-weight: 600;
+}
+
+/* Sale prices after a coupon is applied */
+.price--was {
+    color: #5c5548;
+    font-weight: 400;
+}
+
+.price--sale {
+    color: #8B1A1A;
+    font-weight: 800;
+}
+
+/* Coupon box (shop page and checkout) */
+.coupon-box {
+    max-width: 30rem;
+    margin-bottom: 1.25rem;
+    padding: 1rem 1.25rem;
+    border: 2px dashed var(--ink);
+    border-radius: 12px;
+    background: var(--parchment, #FBF3DC);
+}
+
+.coupon-box label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 800;
+}
+
+.coupon-box__row {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.coupon-box__row input {
+    flex: 1;
+    min-width: 0;
+    text-transform: uppercase;
+}
+
+/* Filter buttons (same look as the Milestone 2 filter links) */
+.filter-nav--buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.filter-nav--buttons button {
+    min-height: 44px;
+    padding: 0 1.1rem;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.filter-nav--buttons button[aria-pressed="true"],
+.filter-nav--buttons button:hover {
+    background: var(--ink);
+    color: var(--gold);
+}
+
+/* Validation messages */
+.req {
+    color: #8B1A1A;
+    font-weight: 800;
+}
+
+.opt {
+    color: #5c5548;
+    font-weight: 400;
+    font-size: 0.85em;
+}
+
+.field-error {
+    min-height: 1.2em;
+    margin: 0.25rem 0 0;
+    color: #8B1A1A;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+    border-color: #8B1A1A;
+    box-shadow: 0 0 0 2px rgba(139, 26, 26, 0.25);
+}
+
+.form-status.is-error { color: #8B1A1A; font-weight: 700; }
+.form-status.is-ok { color: #1E5B2E; font-weight: 700; }
+
+.checkout-forms {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.summary-card .discount {
+    color: #1E5B2E;
+    font-weight: 700;
 }

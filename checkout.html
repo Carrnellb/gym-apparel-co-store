@@ -3,8 +3,8 @@
 <head>
     <!--
         Author:  Carrnell Baskerville
-        Date:    November 21, 2026
-        Course:  SDC260 Web Interface Design - Project Milestone 2 (Style & Substance)
+        Date:    November 29, 2026 (last updated)
+        Course:  SDC260 Web Interface Design - Project 3.6 Make It Click (Milestone 3)
         Page:    Checkout (checkout.html)
         Purpose: Semantic HTML framework for this page of the Gym Apparel CO. store; all styling
                  is in css/styles.css and the small enhancements are in js/main.js.
@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;800&amp;display=swap">
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/main.js" defer></script>
+    <script src="js/store.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -82,84 +83,113 @@
                     </ol>
                 </nav>
                 <h1 id="page-title" class="enter">Checkout</h1>
-                <p class="enter enter--2">Contact, shipping and payment in three quick steps.</p>
+                <p class="enter enter--2">Shipping, payment and an optional coupon code in two quick steps.</p>
             </div>
         </section>
 
-        <section class="section" aria-label="Checkout form">
+        <section class="section" aria-label="Checkout">
             <div class="container checkout-layout">
-                <!-- Demo form: JavaScript sends the shopper to the confirmation page without
-                     sending or saving anything. Milestone 4 builds full validation. -->
-                <form class="reveal" action="confirmation.html" method="post" data-demo-form data-next="confirmation.html">
-                    <p class="notice"><strong>Demo checkout:</strong> no payment is taken and nothing you type is sent or stored.</p>
-
-                    <fieldset>
-                        <legend>1. Contact</legend>
-                        <div class="field-row">
+                <div class="checkout-forms">
+                    <p class="notice"><strong>Demo checkout:</strong> no payment is taken and nothing you type is sent or stored. Fields marked <span class="req">*</span> are required.</p>
+                    <!-- Shipping form: validated by js/store.js, section 6 -->
+                    <form id="shipping-form" class="reveal" action="#" method="post" novalidate>
+                        <fieldset>
+                            <legend>1. Shipping address</legend>
                             <div class="field">
-                                <label for="email">Email</label>
-                                <input id="email" name="email" type="email" autocomplete="email" required>
+                                <label for="ship-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+                                <input id="ship-name" name="ship-name" type="text" autocomplete="shipping name" aria-describedby="ship-name-error" required aria-required="true">
+                                <p id="ship-name-error" class="field-error" aria-live="polite"></p>
                             </div>
                             <div class="field">
-                                <label for="phone">Phone (optional)</label>
-                                <input id="phone" name="phone" type="tel" autocomplete="tel">
+                                <label for="ship-street">Street Address <span class="req" aria-hidden="true">*</span></label>
+                                <input id="ship-street" name="ship-street" type="text" autocomplete="shipping address-line1" aria-describedby="ship-street-error" required aria-required="true">
+                                <p id="ship-street-error" class="field-error" aria-live="polite"></p>
                             </div>
-                        </div>
-                    </fieldset>
-
-                    <fieldset>
-                        <legend>2. Shipping address</legend>
-                        <div class="field">
-                            <label for="full-name">Full name</label>
-                            <input id="full-name" name="name" type="text" autocomplete="name" required>
-                        </div>
-                        <div class="field">
-                            <label for="street">Street address</label>
-                            <input id="street" name="street" type="text" autocomplete="address-line1" required>
-                        </div>
-                        <div class="field-row">
+                            <div class="field-row">
                             <div class="field">
-                                <label for="city">City</label>
-                                <input id="city" name="city" type="text" autocomplete="address-level2" required>
+                                <label for="ship-city">City <span class="req" aria-hidden="true">*</span></label>
+                                <input id="ship-city" name="ship-city" type="text" autocomplete="shipping address-level2" aria-describedby="ship-city-error" required aria-required="true">
+                                <p id="ship-city-error" class="field-error" aria-live="polite"></p>
                             </div>
                             <div class="field">
-                                <label for="state">State</label>
-                                <input id="state" name="state" type="text" autocomplete="address-level1" required>
+                                <label for="ship-state">State <span class="req" aria-hidden="true">*</span></label>
+                                <input id="ship-state" name="ship-state" type="text" autocomplete="shipping address-level1" maxlength="2" aria-describedby="ship-state-hint ship-state-error" required aria-required="true">
+                                <p id="ship-state-hint" class="hint">2 letters, for example VA</p>
+                                <p id="ship-state-error" class="field-error" aria-live="polite"></p>
                             </div>
-                        </div>
-                        <div class="field">
-                            <label for="zip">ZIP code</label>
-                            <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" aria-describedby="zip-hint" required>
-                            <p id="zip-hint" class="hint">5 digits, for example 22314</p>
-                        </div>
-                    </fieldset>
-
-                    <fieldset>
-                        <legend>3. Delivery and payment</legend>
-                        <div class="choice">
-                            <input id="ship-standard" type="radio" name="shipping" value="standard" checked>
-                            <label for="ship-standard">Standard shipping</label>
-                        </div>
-                        <div class="choice">
-                            <input id="ship-express" type="radio" name="shipping" value="express">
-                            <label for="ship-express">Express shipping</label>
-                        </div>
-                        <p class="hint">Payment will be handled by a secure checkout provider at launch. This demo does not collect card details.</p>
-                    </fieldset>
-
-                    <button class="btn btn--gold btn--block" type="submit">Place Demo Order</button>
-                </form>
-
+                            </div>
+                            <div class="field-row">
+                            <div class="field">
+                                <label for="ship-zip">ZIP Code <span class="req" aria-hidden="true">*</span></label>
+                                <input id="ship-zip" name="ship-zip" type="text" autocomplete="shipping postal-code" inputmode="numeric" maxlength="10" aria-describedby="ship-zip-hint ship-zip-error" required aria-required="true">
+                                <p id="ship-zip-hint" class="hint">5 digits, for example 23219</p>
+                                <p id="ship-zip-error" class="field-error" aria-live="polite"></p>
+                            </div>
+                            <div class="field">
+                                <label for="ship-phone">Phone Number <span class="req" aria-hidden="true">*</span></label>
+                                <input id="ship-phone" name="ship-phone" type="tel" autocomplete="tel" aria-describedby="ship-phone-hint ship-phone-error" required aria-required="true">
+                                <p id="ship-phone-hint" class="hint">10 digits, for example 804-555-0123</p>
+                                <p id="ship-phone-error" class="field-error" aria-live="polite"></p>
+                            </div>
+                            </div>
+                            <div class="choice">
+                                <input id="ship-standard" type="radio" name="shipping" value="standard" checked>
+                                <label for="ship-standard">Standard shipping ($5.99)</label>
+                            </div>
+                            <div class="choice">
+                                <input id="ship-express" type="radio" name="shipping" value="express">
+                                <label for="ship-express">Express shipping ($14.99)</label>
+                            </div>
+                            <button class="btn btn--dark btn--block" type="submit">Save Shipping Details</button>
+                            <p id="shipping-status" class="form-status" role="status" aria-live="polite"></p>
+                        </fieldset>
+                    </form>
+                    <!-- Purchase form: validated by js/store.js, section 6 (Luhn check, MM/YY, coupon lookup) -->
+                    <form id="payment-form" class="reveal" action="#" method="post" novalidate>
+                        <fieldset>
+                            <legend>2. Payment</legend>
+                            <div class="field">
+                                <label for="card-name">Cardholder Name <span class="req" aria-hidden="true">*</span></label>
+                                <input id="card-name" name="card-name" type="text" autocomplete="cc-name" aria-describedby="card-name-error" required aria-required="true">
+                                <p id="card-name-error" class="field-error" aria-live="polite"></p>
+                            </div>
+                            <div class="field">
+                                <label for="card-number">Credit Card Number <span class="req" aria-hidden="true">*</span></label>
+                                <input id="card-number" name="card-number" type="text" autocomplete="cc-number" inputmode="numeric" maxlength="23" aria-describedby="card-number-hint card-number-error" required aria-required="true">
+                                <p id="card-number-hint" class="hint">Test number: 4111 1111 1111 1111</p>
+                                <p id="card-number-error" class="field-error" aria-live="polite"></p>
+                            </div>
+                            <div class="field-row">
+                            <div class="field">
+                                <label for="card-expiry">Expiration Date <span class="req" aria-hidden="true">*</span></label>
+                                <input id="card-expiry" name="card-expiry" type="text" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY" aria-describedby="card-expiry-hint card-expiry-error" required aria-required="true">
+                                <p id="card-expiry-hint" class="hint">MM/YY</p>
+                                <p id="card-expiry-error" class="field-error" aria-live="polite"></p>
+                            </div>
+                            <div class="field">
+                                <label for="card-cvv">Security Code <span class="req" aria-hidden="true">*</span></label>
+                                <input id="card-cvv" name="card-cvv" type="password" autocomplete="cc-csc" inputmode="numeric" maxlength="4" aria-describedby="card-cvv-hint card-cvv-error" required aria-required="true">
+                                <p id="card-cvv-hint" class="hint">3 or 4 digits</p>
+                                <p id="card-cvv-error" class="field-error" aria-live="polite"></p>
+                            </div>
+                            </div>
+                            <div class="field">
+                                <label for="coupon">Coupon Code <span class="opt">(optional)</span></label>
+                                <div class="coupon-box__row">
+                                    <input id="coupon" name="coupon" type="text" autocomplete="off" placeholder="e.g. SOXX20" aria-describedby="coupon-error">
+                                    <button id="apply-coupon" class="btn btn--gold" type="button">Apply</button>
+                                </div>
+                                <p id="coupon-error" class="field-error" aria-live="polite"></p>
+                            </div>
+                            <button class="btn btn--gold btn--block" type="submit">Place Demo Order</button>
+                            <p id="payment-status" class="form-status" role="status" aria-live="polite"></p>
+                        </fieldset>
+                    </form>
+                </div>
                 <aside class="summary-card reveal" aria-labelledby="summary-title">
                     <h2 id="summary-title">Your Order</h2>
-                    <dl>
-                        <dt><span class="rg">G</span>ym Ball &mdash; Black &amp; Gold &times; 1</dt>
-                        <dd>$49.99</dd>
-                        <dt><span class="rg">G</span>ym Soxx Compression &times; 2</dt>
-                        <dd>$35.98</dd>
-                        <dt class="total">Total (before shipping)</dt>
-                        <dd class="total">$85.97</dd>
-                    </dl>
+                    <!-- Lines and totals are written by js/store.js so coupons update them -->
+                    <dl id="summary-lines" aria-live="polite"></dl>
                     <p><a href="cart.html">Edit cart</a></p>
                 </aside>
             </div>
