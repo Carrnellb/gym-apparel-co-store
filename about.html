@@ -3,8 +3,8 @@
 <head>
     <!--
         Author:  Carrnell Baskerville
-        Date:    November 29, 2026
-        Course:  SDC260 Web Interface Design - Project 3.6 (Make It Click)
+        Date:    November 21, 2026
+        Course:  SDC260 Web Interface Design - Project Milestone 2 (Style & Substance)
         Page:    About / Contact (about.html)
         Purpose: Semantic HTML framework for this page of the Gym Apparel CO. store; all styling
                  is in css/styles.css and the small enhancements are in js/main.js.
@@ -24,9 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;800&amp;display=swap">
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/make-it-click.css">
     <script src="js/main.js" defer></script>
-    <script src="js/make-it-click.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -118,29 +116,30 @@
                     <p>Questions about products, team orders or the grand opening? Send a message and we'll get back to you.</p>
                     <p>Email and social links will be posted at launch.</p>
                 </div>
-                <!-- Contact form: validated by js/make-it-click.js (email and message required) -->
-                <form id="contact-form" class="reveal" novalidate>
+                <form class="reveal" action="#" method="post" data-demo-form
+                      data-success="Thanks! Your message was received. (Demo only: nothing was sent.)">
                     <fieldset>
                         <legend>Send a message</legend>
                         <div class="field">
-                            <label for="c-name">Full name (optional)</label>
-                            <input id="c-name" name="c-name" type="text" data-rule="name" autocomplete="name" aria-describedby="c-name-error">
-                            <p id="c-name-error" class="error-msg" aria-live="polite"></p>
+                            <label for="c-name">Name</label>
+                            <input id="c-name" name="name" type="text" autocomplete="name" required>
                         </div>
                         <div class="field">
-                            <label for="c-email">Email address</label>
-                            <input id="c-email" name="c-email" type="email" data-rule="email" autocomplete="email" required aria-describedby="c-email-error">
-                            <p id="c-email-error" class="error-msg" aria-live="polite"></p>
+                            <label for="c-email">Email</label>
+                            <input id="c-email" name="email" type="email" autocomplete="email" required>
                         </div>
                         <div class="field">
-                            <label for="c-subject">Subject (optional)</label>
-                            <input id="c-subject" name="c-subject" type="text" aria-describedby="c-subject-error">
-                            <p id="c-subject-error" class="error-msg" aria-live="polite"></p>
+                            <label for="c-topic">Topic</label>
+                            <select id="c-topic" name="topic">
+                                <option>Product question</option>
+                                <option>Team or bulk order</option>
+                                <option>Grand opening</option>
+                                <option>Something else</option>
+                            </select>
                         </div>
                         <div class="field">
                             <label for="c-message">Message</label>
-                            <textarea id="c-message" name="message" data-rule="message" required aria-describedby="c-message-error"></textarea>
-                            <p id="c-message-error" class="error-msg" aria-live="polite"></p>
+                            <textarea id="c-message" name="message" required></textarea>
                         </div>
                         <button class="btn btn--gold" type="submit">Send Message</button>
                         <p class="form-status" role="status" aria-live="polite"></p>
