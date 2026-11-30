@@ -3,8 +3,8 @@
 <head>
     <!--
         Author:  Carrnell Baskerville
-        Date:    November 21, 2026
-        Course:  SDC260 Web Interface Design - Project Milestone 2 (Style & Substance)
+        Date:    November 29, 2026
+        Course:  SDC260 Web Interface Design - Project 3.6 (Make It Click)
         Page:    Checkout (checkout.html)
         Purpose: Semantic HTML framework for this page of the Gym Apparel CO. store; all styling
                  is in css/styles.css and the small enhancements are in js/main.js.
@@ -24,7 +24,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;800&amp;display=swap">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/make-it-click.css">
     <script src="js/main.js" defer></script>
+    <script src="js/make-it-click.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -88,78 +90,100 @@
 
         <section class="section" aria-label="Checkout form">
             <div class="container checkout-layout">
-                <!-- Demo form: JavaScript sends the shopper to the confirmation page without
-                     sending or saving anything. Milestone 4 builds full validation. -->
-                <form class="reveal" action="confirmation.html" method="post" data-demo-form data-next="confirmation.html">
+                <!-- Two forms: shipping and purchase. js/make-it-click.js validates every
+                     required field before moving on to the confirmation page. -->
+                <div class="checkout-forms">
                     <p class="notice"><strong>Demo checkout:</strong> no payment is taken and nothing you type is sent or stored.</p>
 
-                    <fieldset>
-                        <legend>1. Contact</legend>
-                        <div class="field-row">
+                    <!-- Shipping form -->
+                    <form id="shipping-form" class="reveal" novalidate>
+                        <fieldset>
+                            <legend>1. Shipping information</legend>
                             <div class="field">
-                                <label for="email">Email</label>
-                                <input id="email" name="email" type="email" autocomplete="email" required>
+                                <label for="full-name">Full name</label>
+                                <input id="full-name" name="full-name" type="text" data-rule="name" autocomplete="name" required aria-describedby="full-name-error">
+                                <p id="full-name-error" class="error-msg" aria-live="polite"></p>
                             </div>
                             <div class="field">
-                                <label for="phone">Phone (optional)</label>
-                                <input id="phone" name="phone" type="tel" autocomplete="tel">
+                                <label for="street">Street address</label>
+                                <input id="street" name="street" type="text" data-rule="street" autocomplete="address-line1" required aria-describedby="street-error">
+                                <p id="street-error" class="error-msg" aria-live="polite"></p>
                             </div>
-                        </div>
-                    </fieldset>
-
-                    <fieldset>
-                        <legend>2. Shipping address</legend>
-                        <div class="field">
-                            <label for="full-name">Full name</label>
-                            <input id="full-name" name="name" type="text" autocomplete="name" required>
-                        </div>
-                        <div class="field">
-                            <label for="street">Street address</label>
-                            <input id="street" name="street" type="text" autocomplete="address-line1" required>
-                        </div>
-                        <div class="field-row">
+                            <div class="field-row">
                             <div class="field">
                                 <label for="city">City</label>
-                                <input id="city" name="city" type="text" autocomplete="address-level2" required>
+                                <input id="city" name="city" type="text" data-rule="city" autocomplete="address-level2" required aria-describedby="city-error">
+                                <p id="city-error" class="error-msg" aria-live="polite"></p>
                             </div>
                             <div class="field">
                                 <label for="state">State</label>
-                                <input id="state" name="state" type="text" autocomplete="address-level1" required>
+                                <input id="state" name="state" type="text" data-rule="state" autocomplete="address-level1" maxlength="2" required aria-describedby="state-error">
+                                <p class="hint">2 letters, for example VA</p>
+                                <p id="state-error" class="error-msg" aria-live="polite"></p>
                             </div>
-                        </div>
-                        <div class="field">
-                            <label for="zip">ZIP code</label>
-                            <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" aria-describedby="zip-hint" required>
-                            <p id="zip-hint" class="hint">5 digits, for example 22314</p>
-                        </div>
-                    </fieldset>
+                            </div>
+                            <div class="field-row">
+                            <div class="field">
+                                <label for="zip">ZIP code</label>
+                                <input id="zip" name="zip" type="text" data-rule="zip" inputmode="numeric" autocomplete="postal-code" required aria-describedby="zip-error">
+                                <p class="hint">5 digits, for example 22314</p>
+                                <p id="zip-error" class="error-msg" aria-live="polite"></p>
+                            </div>
+                            <div class="field">
+                                <label for="phone">Phone number</label>
+                                <input id="phone" name="phone" type="tel" data-rule="phone" autocomplete="tel" required aria-describedby="phone-error">
+                                <p class="hint">10 digits, for example 804-555-0123</p>
+                                <p id="phone-error" class="error-msg" aria-live="polite"></p>
+                            </div>
+                            </div>
+                        </fieldset>
+                    </form>
 
-                    <fieldset>
-                        <legend>3. Delivery and payment</legend>
-                        <div class="choice">
-                            <input id="ship-standard" type="radio" name="shipping" value="standard" checked>
-                            <label for="ship-standard">Standard shipping</label>
-                        </div>
-                        <div class="choice">
-                            <input id="ship-express" type="radio" name="shipping" value="express">
-                            <label for="ship-express">Express shipping</label>
-                        </div>
-                        <p class="hint">Payment will be handled by a secure checkout provider at launch. This demo does not collect card details.</p>
-                    </fieldset>
-
-                    <button class="btn btn--gold btn--block" type="submit">Place Demo Order</button>
-                </form>
+                    <!-- Purchase form -->
+                    <form id="purchase-form" class="reveal" novalidate>
+                        <fieldset>
+                            <legend>2. Payment</legend>
+                            <div class="field">
+                                <label for="card-name">Cardholder name</label>
+                                <input id="card-name" name="card-name" type="text" data-rule="name" autocomplete="cc-name" required aria-describedby="card-name-error">
+                                <p id="card-name-error" class="error-msg" aria-live="polite"></p>
+                            </div>
+                            <div class="field">
+                                <label for="card-number">Credit card number</label>
+                                <input id="card-number" name="card-number" type="text" data-rule="card" inputmode="numeric" autocomplete="cc-number" required aria-describedby="card-number-error">
+                                <p class="hint">Demo: try 4111 1111 1111 1111</p>
+                                <p id="card-number-error" class="error-msg" aria-live="polite"></p>
+                            </div>
+                            <div class="field-row">
+                            <div class="field">
+                                <label for="expiry">Expiration date</label>
+                                <input id="expiry" name="expiry" type="text" data-rule="expiry" autocomplete="cc-exp" placeholder="MM/YY" required aria-describedby="expiry-error">
+                                <p class="hint">MM/YY</p>
+                                <p id="expiry-error" class="error-msg" aria-live="polite"></p>
+                            </div>
+                            <div class="field">
+                                <label for="cvv">Security code</label>
+                                <input id="cvv" name="cvv" type="text" data-rule="cvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" required aria-describedby="cvv-error">
+                                <p class="hint">3 or 4 digits</p>
+                                <p id="cvv-error" class="error-msg" aria-live="polite"></p>
+                            </div>
+                            </div>
+                            <div class="coupon-box">
+                                <div class="field">
+                                    <label for="coupon">Coupon code (optional)</label>
+                                    <input id="coupon" name="coupon" type="text" autocomplete="off">
+                                </div>
+                                <button id="apply-coupon" class="btn btn--gold" type="button">Apply</button>
+                                <p id="coupon-status" class="coupon-status" role="status" aria-live="polite"></p>
+                            </div>
+                        </fieldset>
+                        <button class="btn btn--gold btn--block" type="submit">Place Demo Order</button>
+                    </form>
+                </div>
 
                 <aside class="summary-card reveal" aria-labelledby="summary-title">
                     <h2 id="summary-title">Your Order</h2>
-                    <dl>
-                        <dt><span class="rg">G</span>ym Ball &mdash; Black &amp; Gold &times; 1</dt>
-                        <dd>$49.99</dd>
-                        <dt><span class="rg">G</span>ym Soxx Compression &times; 2</dt>
-                        <dd>$35.98</dd>
-                        <dt class="total">Total (before shipping)</dt>
-                        <dd class="total">$85.97</dd>
-                    </dl>
+                    <dl id="order-lines"></dl>
                     <p><a href="cart.html">Edit cart</a></p>
                 </aside>
             </div>
