@@ -2097,12 +2097,20 @@ textarea[aria-invalid="true"] {
 
 .qty-control input,
 .cart-table .qty-control input {
-    width: 3.2rem;
+    width: 3rem;
     height: 40px;
     border: 0;
     text-align: center;
     font: inherit;
     font-weight: 800;
+    appearance: textfield;         /* hide the browser's spinner arrows; the - and + buttons do that job */
+    -moz-appearance: textfield;
+}
+
+.qty-control input::-webkit-outer-spin-button,
+.qty-control input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 .stock-note {
