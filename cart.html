@@ -3,11 +3,11 @@
 <head>
     <!--
         Author:  Carrnell Baskerville
-        Date:    November 21, 2026
-        Course:  SDC260 Web Interface Design - Project Milestone 2 (Style & Substance)
+        Date:    December 10, 2026 (last updated)
+        Course:  SDC260 Web Interface Design - Project 4.7 Smart Cart (Milestone 4)
         Page:    Cart (cart.html)
-        Purpose: Semantic HTML framework for this page of the Gym Apparel CO. store; all styling
-                 is in css/styles.css and the small enhancements are in js/main.js.
+        Purpose: Shopping cart. js/cart.js lists the saved items with prices, quantity controls, Remove,
+                 Clear Cart, the running total and a free-shipping meter; the cart is kept in localStorage.
     -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,6 +25,8 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;800&amp;display=swap">
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/main.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -88,58 +90,42 @@
         <section class="section" aria-label="Cart contents">
             <div class="container cart-layout">
                 <div class="reveal">
-                    <p class="notice"><strong>Preview:</strong> sample items are shown to test the layout. The working cart arrives in Milestone 4.</p>
-                    <div class="table-wrap" role="region" aria-label="Cart items" tabindex="0">
+                    <!-- Rows are written by js/cart.js from the cart saved in localStorage -->
+                    <div id="cart-table-wrap" class="table-wrap" role="region" aria-label="Cart items" tabindex="0">
                     <table class="cart-table">
-                        <caption>Items in your cart (sample data)</caption>
+                        <caption id="cart-caption">Items in your cart</caption>
                         <thead>
                             <tr>
                                 <th scope="col">Product</th>
                                 <th scope="col">Price</th>
                                 <th scope="col">Quantity</th>
                                 <th scope="col">Total</th>
+                                <th scope="col"><span class="sr-only">Remove</span></th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row">
-                                    <div class="cart-item">
-                                        <img src="images/gym-ball-black.jpg" alt="" width="64" height="64">
-                                        <span><span class="rg">G</span>ym Ball &mdash; Black &amp; Gold<br><small>Size 7</small></span>
-                                    </div>
-                                </th>
-                                <td>$49.99</td>
-                                <td><label class="sr-only" for="qty-1">Quantity for Gym Ball Black and Gold</label><input id="qty-1" type="number" min="1" max="10" value="1"></td>
-                                <td>$49.99</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">
-                                    <div class="cart-item">
-                                        <img src="images/gym-soxx-black.jpg" alt="" width="64" height="64">
-                                        <span><span class="rg">G</span>ym Soxx Compression &mdash; Black/Grey<br><small>Size L</small></span>
-                                    </div>
-                                </th>
-                                <td>$17.99</td>
-                                <td><label class="sr-only" for="qty-2">Quantity for Gym Soxx Compression Black and Grey</label><input id="qty-2" type="number" min="1" max="10" value="2"></td>
-                                <td>$35.98</td>
-                            </tr>
-                        </tbody>
+                        <tbody id="cart-body"></tbody>
                     </table>
+                    </div>
+
+                    <div id="cart-empty" class="cart-empty" hidden>
+                        <h2>Your cart is empty</h2>
+                        <p>Find your next <span class="rg">G</span>ym Ball, a fresh pair of <span class="rg">G</span>ym Soxx or a logo cap.</p>
+                        <a class="btn btn--gold" href="shop.html">Shop Now</a>
+                    </div>
+
+                    <div class="cart-actions">
+                        <a class="btn btn--dark" href="shop.html">Continue Shopping</a>
+                        <button id="clear-cart" class="btn btn--clear" type="button">Clear Cart</button>
                     </div>
                 </div>
 
                 <aside class="summary-card reveal" aria-labelledby="summary-title">
                     <h2 id="summary-title">Order Summary</h2>
-                    <dl>
-                        <dt>Subtotal (3 items)</dt>
-                        <dd>$85.97</dd>
-                        <dt>Shipping</dt>
-                        <dd>At checkout</dd>
-                        <dt class="total">Estimated total</dt>
-                        <dd class="total">$85.97</dd>
-                    </dl>
-                    <a class="btn btn--gold btn--block" href="checkout.html">Proceed to Checkout</a>
-                    <p><a href="shop.html">Continue shopping</a></p>
+                    <dl id="cart-summary" aria-live="polite"></dl>
+                    <div class="ship-meter" aria-hidden="true"><span id="ship-meter"></span></div>
+                    <p id="ship-meter-text" class="ship-meter__text" aria-live="polite"></p>
+                    <a id="checkout-btn" class="btn btn--gold btn--block" href="checkout.html">Proceed to Checkout</a>
+                    <p class="summary-note">Coupons and shipping speed are chosen at checkout.</p>
                 </aside>
             </div>
         </section>

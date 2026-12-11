@@ -3,11 +3,11 @@
 <head>
     <!--
         Author:  Carrnell Baskerville
-        Date:    November 21, 2026
-        Course:  SDC260 Web Interface Design - Project Milestone 2 (Style & Substance)
+        Date:    December 10, 2026 (last updated)
+        Course:  SDC260 Web Interface Design - Project 4.7 Smart Cart (Milestone 4)
         Page:    Product Detail (product.html)
-        Purpose: Semantic HTML framework for this page of the Gym Apparel CO. store; all styling
-                 is in css/styles.css and the small enhancements are in js/main.js.
+        Purpose: Product detail page. js/cart.js reads ?id= from the address, fills the page from the
+                 catalog, shows the stock left and adds the chosen size and quantity to the cart.
     -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,6 +25,8 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;800&amp;display=swap">
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/main.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -78,28 +80,31 @@
                     <ol>
                     <li><a href="index.html">Home</a></li>
                     <li><a href="shop.html">Shop</a></li>
-                    <li><a href="shop.html#gym-ball"><span class="rg">G</span>ym Ball</a></li>
-                    <li><span aria-current="page">Black &amp; Gold</span></li>
+                    <li><a id="pd-line" href="shop.html"><span class="rg">G</span>ym Ball</a></li>
+                    <li><span id="pd-crumb" aria-current="page">Black &amp; Gold</span></li>
                     </ol>
                 </nav>
                 <h1 id="page-title" class="enter"><span class="rg">G</span>ym Ball &mdash; Black &amp; Gold</h1>
-                <p class="enter enter--2">Indoor size 7 basketball with the gold gym rat logo.</p>
+                <p id="pd-detail" class="enter enter--2">Indoor size 7 basketball with the gold gym rat logo.</p>
             </div>
         </section>
 
         <section class="section" aria-label="Product details">
-            <div class="container product-detail">
-                <figure class="product-gallery reveal">
+            <div id="product-detail" class="container product-detail">
+                <!-- js/cart.js fills this page from the catalog using the ?id= in the address -->
+                <figure id="pd-gallery" class="product-gallery reveal">
                     <img src="images/gym-ball-black.jpg" alt="Black Gym Ball basketball with the gold gym rat logo and Gym Apparel CO. wordmark" width="700" height="700">
                     <figcaption>Black composite cover with the gold gym rat and wordmark.</figcaption>
                 </figure>
 
                 <div class="product-info reveal">
-                    <p class="price">$49.99 <span class="demo-note">(sample price)</span></p>
-                    <p>Built for indoor courts and the players who live on them. The black cover carries the gold gym rat front and center, with the <span class="rg">G</span>ym Apparel CO. wordmark beneath.</p>
+                    <p class="price"><span id="pd-price">$49.99</span> <span class="demo-note">(sample price)</span></p>
+                    <p id="pd-about">Built for indoor courts and the players who live on them. The black cover carries the gold gym rat front and center, with the <span class="rg">G</span>ym Apparel CO. wordmark beneath.</p>
 
-                    <!-- Milestone 4 will connect this form to a working cart -->
-                    <form class="product-form" action="cart.html" method="get">
+                    <p id="pd-stock" class="stock stock--in">In stock</p>
+
+                    <!-- Milestone 4: js/cart.js adds the chosen size and quantity to the saved cart -->
+                    <form id="product-form" class="product-form" action="cart.html" method="get" novalidate>
                         <div class="field">
                             <label for="size">Size</label>
                             <select id="size" name="size">
@@ -110,12 +115,14 @@
                             <label for="qty">Quantity</label>
                             <input id="qty" name="qty" type="number" min="1" max="10" value="1" inputmode="numeric">
                         </div>
-                        <button class="btn btn--gold btn--block" type="submit">Add to Cart</button>
+                        <div id="pd-buy" class="card-actions">
+                            <button id="pd-add" class="btn btn--gold btn--block" type="submit">Add to Cart</button>
+                        </div>
                     </form>
 
                     <details>
                         <summary>Specs</summary>
-                        <ul>
+                        <ul id="pd-specs">
                             <li>Indoor size 7 (29.5 in.)</li>
                             <li>Composite leather cover</li>
                             <li>Gold gym rat logo and wordmark</li>
@@ -123,7 +130,7 @@
                     </details>
                     <details>
                         <summary>Shipping &amp; returns</summary>
-                        <p>Shipping rates and the return policy will be posted before the grand opening.</p>
+                        <p>Free standard shipping on orders of $75 or more; otherwise standard shipping is $5.99 and express is $14.99. The full return policy will be posted before the grand opening.</p>
                     </details>
                 </div>
             </div>
@@ -139,7 +146,7 @@
                                 <img src="images/gym-ball-original.jpg" alt="Orange Gym Ball basketball with the black gym rat logo" width="500" height="500" loading="lazy">
                             </div>
                             <div class="product-card__body">
-                                <h3><a href="product.html"><span class="rg">G</span>ym Ball &mdash; Classic Orange</a></h3>
+                                <h3><a href="product.html?id=GB-002"><span class="rg">G</span>ym Ball &mdash; Classic Orange</a></h3>
                                 <p class="product-card__meta">Indoor size 7 (29.5 in.)</p>
                                 <p class="price">$49.99</p>
                             </div>
@@ -151,7 +158,7 @@
                                 <img src="images/gym-soxx-black.jpg" alt="Pair of black and grey Gym Soxx compression socks" width="720" height="800" loading="lazy">
                             </div>
                             <div class="product-card__body">
-                                <h3><a href="product.html"><span class="rg">G</span>ym Soxx Compression &mdash; Black/Grey</a></h3>
+                                <h3><a href="product.html?id=GS-001"><span class="rg">G</span>ym Soxx Compression &mdash; Black/Grey</a></h3>
                                 <p class="product-card__meta">Mid-calf, men's and unisex</p>
                                 <p class="price">$17.99</p>
                             </div>
@@ -163,7 +170,7 @@
                                 <img src="images/caps-group.jpg" alt="Stack of black flat-brim snapback caps with the embroidered gym rat" width="800" height="800" loading="lazy">
                             </div>
                             <div class="product-card__body">
-                                <h3><a href="product.html">Logo Snapback &mdash; Black</a></h3>
+                                <h3><a href="product.html?id=CP-001">Logo Snapback &mdash; Black</a></h3>
                                 <p class="product-card__meta">Flat brim, embroidered rat front</p>
                                 <p class="price">$29.99</p>
                             </div>

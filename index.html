@@ -3,11 +3,11 @@
 <head>
     <!--
         Author:  Carrnell Baskerville
-        Date:    November 21, 2026
-        Course:  SDC260 Web Interface Design - Project Milestone 2 (Style & Substance)
+        Date:    December 10, 2026 (last updated)
+        Course:  SDC260 Web Interface Design - Project 4.7 Smart Cart (Milestone 4)
         Page:    Store Homepage (index.html)
-        Purpose: Semantic HTML framework for this page of the Gym Apparel CO. store; all styling
-                 is in css/styles.css and the small enhancements are in js/main.js.
+        Purpose: Store homepage. Milestone 4 adds js/data.js and js/cart.js so the header cart count
+                 shows the saved cart; styling is in css/styles.css.
     -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,6 +25,8 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;800&amp;display=swap">
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/main.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -190,7 +192,7 @@
                                 <img src="images/gym-ball-black.jpg" alt="Black Gym Ball basketball with the gold gym rat logo and wordmark" width="700" height="700" loading="lazy">
                             </div>
                             <div class="product-card__body">
-                                <h3><a href="product.html"><span class="rg">G</span>ym Ball &mdash; Black &amp; Gold</a></h3>
+                                <h3><a href="product.html?id=GB-001"><span class="rg">G</span>ym Ball &mdash; Black &amp; Gold</a></h3>
                                 <p class="product-card__meta">Indoor size 7 (29.5 in.)</p>
                                 <p class="price">$49.99</p>
                             </div>
@@ -202,7 +204,7 @@
                                 <img src="images/gym-ball-original.jpg" alt="Orange Gym Ball basketball with the black gym rat logo" width="500" height="500" loading="lazy">
                             </div>
                             <div class="product-card__body">
-                                <h3><a href="product.html"><span class="rg">G</span>ym Ball &mdash; Classic Orange</a></h3>
+                                <h3><a href="product.html?id=GB-002"><span class="rg">G</span>ym Ball &mdash; Classic Orange</a></h3>
                                 <p class="product-card__meta">Indoor size 7 (29.5 in.)</p>
                                 <p class="price">$49.99</p>
                             </div>
@@ -214,7 +216,7 @@
                                 <img src="images/gym-soxx-black.jpg" alt="Pair of black and grey Gym Soxx compression socks" width="720" height="800" loading="lazy">
                             </div>
                             <div class="product-card__body">
-                                <h3><a href="product.html"><span class="rg">G</span>ym Soxx Compression &mdash; Black/Grey</a></h3>
+                                <h3><a href="product.html?id=GS-001"><span class="rg">G</span>ym Soxx Compression &mdash; Black/Grey</a></h3>
                                 <p class="product-card__meta">Mid-calf, men's and unisex</p>
                                 <p class="price">$17.99</p>
                             </div>
@@ -226,7 +228,7 @@
                                 <img src="images/gym-soxx-white.jpg" alt="Pair of white and grey Gym Soxx compression socks with a gold rat logo" width="720" height="800" loading="lazy">
                             </div>
                             <div class="product-card__body">
-                                <h3><a href="product.html"><span class="rg">G</span>ym Soxx Compression &mdash; White/Grey</a></h3>
+                                <h3><a href="product.html?id=GS-002"><span class="rg">G</span>ym Soxx Compression &mdash; White/Grey</a></h3>
                                 <p class="product-card__meta">Mid-calf, men's and unisex</p>
                                 <p class="price">$17.99</p>
                             </div>
