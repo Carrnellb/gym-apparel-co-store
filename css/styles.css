@@ -1979,6 +1979,7 @@ textarea[aria-invalid="true"] {
     font-weight: 800;
     letter-spacing: 0.06em;
     text-transform: uppercase;
+    white-space: nowrap;           /* keeps "Out of Stock" on one line near the screen edge */
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.15s;

@@ -319,7 +319,12 @@
     document.addEventListener("mousemove", function (event) {
         var soldOut = event.target.closest ? event.target.closest("[data-sold-out]") : null;
         if (soldOut) {
-            cursorTip.style.left = (event.clientX + 16) + "px";
+            // Flip to the left of the cursor near the right edge so the tip never runs off screen
+            var x = event.clientX + 16;
+            if (x + cursorTip.offsetWidth > window.innerWidth - 8) {
+                x = event.clientX - cursorTip.offsetWidth - 12;
+            }
+            cursorTip.style.left = x + "px";
             cursorTip.style.top = (event.clientY + 18) + "px";
             cursorTip.classList.add("is-visible");
         } else {
