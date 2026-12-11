@@ -1918,6 +1918,11 @@ textarea[aria-invalid="true"] {
    shipping meter and the order details on the confirmation page.
 ======================================== */
 
+/* The hidden attribute must win over component display rules such as .notice { display: flex } */
+[hidden] {
+    display: none !important;
+}
+
 /* Stock labels on product cards and the product page */
 .stock {
     margin: 0.35rem 0 0;
