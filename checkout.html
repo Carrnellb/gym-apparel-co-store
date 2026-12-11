@@ -3,11 +3,11 @@
 <head>
     <!--
         Author:  Carrnell Baskerville
-        Date:    November 29, 2026 (last updated)
-        Course:  SDC260 Web Interface Design - Project 3.6 Make It Click (Milestone 3)
+        Date:    December 10, 2026 (last updated)
+        Course:  SDC260 Web Interface Design - Project 4.7 Smart Cart (Milestone 4)
         Page:    Checkout (checkout.html)
-        Purpose: Semantic HTML framework for this page of the Gym Apparel CO. store; all styling
-                 is in css/styles.css and the small enhancements are in js/main.js.
+        Purpose: Checkout. Validated shipping and purchase forms (Milestone 3) now total the real cart,
+                 apply coupons and free shipping, save the order and empty the cart (js/store.js).
     -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,6 +25,8 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;800&amp;display=swap">
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/main.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
     <script src="js/store.js" defer></script>
 </head>
 <body>
@@ -90,6 +92,7 @@
         <section class="section" aria-label="Checkout">
             <div class="container checkout-layout">
                 <div class="checkout-forms">
+                    <p id="checkout-empty" class="notice" role="status" hidden><strong>Your cart is empty.</strong> <span>Add something from the <a href="shop.html">shop</a> before checking out.</span></p>
                     <p class="notice"><strong>Demo checkout:</strong> no payment is taken and nothing you type is sent or stored. Fields marked <span class="req">*</span> are required.</p>
                     <!-- Shipping form: validated by js/store.js, section 6 -->
                     <form id="shipping-form" class="reveal" action="#" method="post" novalidate>
@@ -181,14 +184,14 @@
                                 </div>
                                 <p id="coupon-error" class="field-error" aria-live="polite"></p>
                             </div>
-                            <button class="btn btn--gold btn--block" type="submit">Place Demo Order</button>
+                            <button id="place-order" class="btn btn--gold btn--block" type="submit">Place Demo Order</button>
                             <p id="payment-status" class="form-status" role="status" aria-live="polite"></p>
                         </fieldset>
                     </form>
                 </div>
                 <aside class="summary-card reveal" aria-labelledby="summary-title">
                     <h2 id="summary-title">Your Order</h2>
-                    <!-- Lines and totals are written by js/store.js so coupons update them -->
+                    <!-- Lines and totals are written by js/store.js from the saved cart, so coupons and shipping update them -->
                     <dl id="summary-lines" aria-live="polite"></dl>
                     <p><a href="cart.html">Edit cart</a></p>
                 </aside>

@@ -3,11 +3,11 @@
 <head>
     <!--
         Author:  Carrnell Baskerville
-        Date:    November 21, 2026
-        Course:  SDC260 Web Interface Design - Project Milestone 2 (Style & Substance)
+        Date:    December 10, 2026 (last updated)
+        Course:  SDC260 Web Interface Design - Project 4.7 Smart Cart (Milestone 4)
         Page:    Order Confirmation (confirmation.html)
-        Purpose: Semantic HTML framework for this page of the Gym Apparel CO. store; all styling
-                 is in css/styles.css and the small enhancements are in js/main.js.
+        Purpose: Order confirmation. js/store.js shows the order number, date, items, totals and shipping
+                 address saved at checkout (sessionStorage; card details are never stored).
     -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,6 +25,9 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;800&amp;display=swap">
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/main.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/store.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -79,8 +82,10 @@
                     <path d="M36 62 L53 78 L85 44"></path>
                 </svg>
                 <h1 id="page-title" class="enter">Order Confirmed</h1>
-                <p class="enter enter--2">Thanks for testing the <span class="rg">G</span>ym Apparel CO. demo checkout. No payment was taken.</p>
-                <p class="order-number enter enter--3">Order number: GAC-100245 (sample)</p>
+                <p class="enter enter--2">Thanks for shopping the <span class="rg">G</span>ym Apparel CO. demo store. No payment was taken.</p>
+                <p id="order-number" class="order-number enter enter--3">Order number</p>
+                <!-- Order details are written by js/store.js from the order saved at checkout -->
+                <div id="order-details" class="order-details enter enter--3"></div>
                 <div class="hero__actions enter enter--4">
                     <a class="btn btn--dark" href="index.html">Back to Home</a>
                     <a class="btn btn--gold" href="shop.html">Keep Shopping</a>

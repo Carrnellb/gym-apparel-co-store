@@ -1,81 +1,45 @@
 /* ==========================================================================
-   Gym Apparel CO. Online Store - product display, coupons and form validation
-   Assignment: SDC260 Project 3.6 "Make It Click" (Milestone 3)
-   Developer:  Carrnell Baskerville
-   Last updated: November 29, 2026
+   Gym Apparel CO. Online Store - shop grid, forms, checkout and confirmation
+   Assignment:   SDC260 Project 4.7 "Smart Cart" (Milestone 4)
+   Developer:    Carrnell Baskerville
+   Last updated: December 10, 2026
+   (Milestone 3 built the product loop, coupons and validation; Milestone 4
+   moved the catalog to js/data.js and connects this file to the real cart
+   in js/cart.js.)
 
    Sections
-     1. Product data (the store catalog, one object per product)
-     2. Coupon codes and the discount function
-     3. Product display: a loop builds every product card on shop.html
+     1. Shared data and helpers from js/data.js
+     2. (Coupon codes now live in js/data.js)
+     3. Product display: a loop builds every card with stock and Add to Cart
      4. Validation helpers (required check + regular expressions)
      5. Contact form (about.html)
-     6. Checkout: shipping form, purchase form and order summary (checkout.html)
-   Demo only: nothing typed into any form is sent or stored.
+     6. Checkout: shipping form, purchase form and the real order summary
+     7. Order confirmation (confirmation.html)
+   Demo only: nothing is sent anywhere, and card details are never stored.
    ========================================================================== */
 (function () {
     "use strict";
 
     /* ---------------------------------------------------------------
-       1. Product data
-       line: used for filtering and line-specific coupons
+       1. Shared data and helpers
+       The catalog, coupons and helpers moved to js/data.js in Milestone 4
+       so the cart, product and checkout pages all use the same data.
        ------------------------------------------------------------- */
-    var products = [
-        { id: "GB-001", name: "Gym Ball — Black & Gold", line: "Gym Ball", price: 49.99, detail: "Indoor size 7 (29.5 in.)", image: "images/gym-ball-black.jpg", alt: "Black Gym Ball basketball with the gold gym rat logo", badge: "New" },
-        { id: "GB-002", name: "Gym Ball — The Original", line: "Gym Ball", price: 49.99, detail: "Indoor size 7, classic orange", image: "images/gym-ball-original.jpg", alt: "Orange Gym Ball basketball with the black gym rat logo", badge: "" },
-        { id: "GB-003", name: "Gym Ball — The Claw", line: "Gym Ball", price: 54.99, detail: "Indoor size 7, claw-mark graphic", image: "", alt: "", badge: "Coming soon" },
-        { id: "GB-004", name: "Gym Ball — The Black Claw", line: "Gym Ball", price: 54.99, detail: "Indoor size 7, black claw edition", image: "", alt: "", badge: "Coming soon" },
-        { id: "GS-001", name: "Gym Soxx Compression — Black/Grey", line: "Soxx", price: 17.99, detail: "Mid-calf, men's and unisex", image: "images/gym-soxx-black.jpg", alt: "Pair of black and grey Gym Soxx compression socks", badge: "Compression" },
-        { id: "GS-002", name: "Gym Soxx Compression — White/Grey", line: "Soxx", price: 17.99, detail: "Mid-calf, gold rat logo", image: "images/gym-soxx-white.jpg", alt: "Pair of white and grey Gym Soxx compression socks with a gold rat logo", badge: "" },
-        { id: "GS-003", name: "Gym Soxx Embroidered Cuff — 3-Pack", line: "Soxx", price: 44.99, detail: "Embroidered rat on every cuff", image: "images/gym-soxx-embroidery.jpg", alt: "Gym Soxx cuffs with the embroidered gym rat", badge: "Best value" },
-        { id: "GU-001", name: "Gurl Soxx — Women's Athletic", line: "Soxx", price: 17.99, detail: "Women's crew, cushioned sole", image: "", alt: "", badge: "Coming soon" },
-        { id: "CP-001", name: "Logo Snapback — Black", line: "Caps", price: 29.99, detail: "Flat brim, embroidered rat front", image: "images/caps-group.jpg", alt: "Stack of black flat-brim snapback caps with the embroidered gym rat", badge: "" },
-        { id: "CP-002", name: "Logo Snapback — Black & Gold", line: "Caps", price: 32.99, detail: "Gold embroidery, flat brim", image: "images/cap-black-gold.jpg", alt: "Black cap with gold gym rat embroidery", badge: "" },
-        { id: "CP-003", name: "Logo Trucker Hat", line: "Caps", price: 27.99, detail: "Mesh back, curved brim", image: "", alt: "", badge: "Coming soon" },
-        { id: "BN-001", name: "Gym Rat Starter Bundle", line: "Bundles", price: 89.99, detail: "Gym Ball + 2 pairs Gym Soxx + cap", image: "images/rat-mark.png", alt: "Gold gym rat logo mark", badge: "Bundle" }
-    ];
+    var G = window.GAC;
+    if (!G || !G.cart) { return; } // js/data.js and js/cart.js must load first
 
-    /* ---------------------------------------------------------------
-       2. Coupon codes and the discount function
-       scope "all" = whole order; otherwise only products in that line
-       ------------------------------------------------------------- */
-    var coupons = {
-        "GYMRAT10":   { percent: 10, scope: "all",      label: "10% off your whole order" },
-        "GRANDOPEN15": { percent: 15, scope: "all",     label: "15% off for the grand opening" },
-        "SOXX20":     { percent: 20, scope: "Soxx",     label: "20% off all Soxx" },
-        "BALLER25":   { percent: 25, scope: "Gym Ball", label: "25% off every Gym Ball" }
-    };
-
-    // Returns the coupon object for a code, or null if the code does not exist
-    function findCoupon(code) {
-        var clean = String(code || "").trim().toUpperCase();
-        if (!/^[A-Z0-9]{4,15}$/.test(clean)) {
-            return null; // wrong format, so it cannot be a real code
-        }
-        return coupons.hasOwnProperty(clean) ? coupons[clean] : null;
-    }
-
-    // Applies a percentage discount to one product price when the coupon covers it
-    function discountedPrice(product, coupon) {
-        if (!coupon || (coupon.scope !== "all" && coupon.scope !== product.line)) {
-            return product.price;
-        }
-        return Math.round(product.price * (100 - coupon.percent)) / 100;
-    }
-
-    function money(amount) {
-        return "$" + amount.toFixed(2);
-    }
-
-    // Mirrors the G in brand names (Gym, Gurl) the same way the HTML does with .rg
-    function brandName(text) {
-        var safe = text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-        return safe.replace(/\b(G)(ym|url)\b/g, '<span class="rg">G</span>$2');
-    }
+    var products = G.products;
+    var findCoupon = G.findCoupon;
+    var discountedPrice = G.discountedPrice;
+    var money = G.money;
+    var brandName = G.brandName;
 
     /* ---------------------------------------------------------------
        3. Product display (shop.html)
        A for loop walks the products array and builds one card each.
+       Milestone 4: each card shows the units left and an Add to Cart button;
+       at zero stock the button is disabled and the card gets data-sold-out,
+       which shows the "Out of Stock" cursor tooltip (js/cart.js).
        ------------------------------------------------------------- */
     var grid = document.getElementById("product-grid");
     var activeCoupon = null;
@@ -98,13 +62,24 @@
                 ? '<s class="price--was">' + money(p.price) + '</s> <span class="price--sale">' + money(sale) + '</span>'
                 : money(p.price);
 
-            html += '<li><article class="product-card">' +
+            var left = G.cart.available(p.id);
+            var soldOut = left === 0;
+            var stockHtml = soldOut
+                ? '<p class="stock stock--out">Out of Stock</p>'
+                : '<p class="stock ' + (left <= 3 ? "stock--low" : "stock--in") + '">' + (left <= 3 ? "Only " + left + " left" : left + " in stock") + '</p>';
+            var buttonHtml = soldOut
+                ? '<button type="button" class="btn btn--dark btn--block btn--add" disabled>Out of Stock</button>'
+                : '<button type="button" class="btn btn--gold btn--block btn--add" data-add-id="' + p.id + '">Add to Cart<span class="sr-only">: ' + p.name + '</span></button>';
+
+            html += '<li' + (soldOut ? ' data-sold-out' : '') + '><article class="product-card' + (soldOut ? ' is-sold-out' : '') + '">' +
                 '<div class="product-card__media">' + (p.badge ? '<span class="badge">' + p.badge + '</span>' : "") + media + '</div>' +
                 '<div class="product-card__body">' +
                 '<p class="product-card__line">' + brandName(p.line) + ' &middot; ' + p.id + '</p>' +
-                '<h3><a href="product.html">' + brandName(p.name) + '</a></h3>' +
+                '<h3><a href="product.html?id=' + p.id + '">' + brandName(p.name) + '</a></h3>' +
                 '<p class="product-card__meta">' + p.detail + '</p>' +
                 '<p class="price">' + priceHtml + '</p>' +
+                stockHtml +
+                '<div class="card-actions">' + buttonHtml + '</div>' +
                 '</div></article></li>';
             shown++;
         }
@@ -114,8 +89,25 @@
         if (count) { count.textContent = shown + " products shown"; }
     }
 
+    function currentFilter() {
+        var pressed = document.querySelector('[data-filter][aria-pressed="true"]');
+        return pressed ? pressed.getAttribute("data-filter") : "All";
+    }
+
     if (grid) {
         renderProducts("All");
+
+        // Redraw the stock counts and buttons whenever the cart changes
+        document.addEventListener("gac:cartchange", function () { renderProducts(currentFilter()); });
+
+        // Demo helper: put every product back to its starting stock
+        var resetBtn = document.getElementById("reset-demo");
+        if (resetBtn) {
+            resetBtn.addEventListener("click", function () {
+                G.cart.resetDemo();
+                G.cart.showToast("Demo stock restored and the cart emptied.");
+            });
+        }
 
         // Line filter buttons
         var filterButtons = document.querySelectorAll("[data-filter]");
@@ -148,8 +140,7 @@
                     msg.textContent = "Applied: " + found.label + ".";
                     msg.className = "form-status is-ok";
                 }
-                var pressed = document.querySelector('[data-filter][aria-pressed="true"]');
-                renderProducts(pressed ? pressed.getAttribute("data-filter") : "All");
+                renderProducts(currentFilter());
             });
         }
     }
@@ -279,45 +270,38 @@
     var paymentForm = document.getElementById("payment-form");
 
     if (shippingForm && paymentForm) {
-        // Sample cart: product IDs and quantities (Milestone 4 connects the real cart)
-        var cart = [
-            { id: "GB-001", qty: 1 },
-            { id: "GS-001", qty: 2 },
-            { id: "CP-002", qty: 1 }
-        ];
+        // Milestone 4: the summary is built from the real cart saved by js/cart.js
         var checkoutCoupon = null;
-        var SHIPPING = { standard: 5.99, express: 14.99 };
 
-        function getProduct(id) {
-            for (var i = 0; i < products.length; i++) {
-                if (products[i].id === id) { return products[i]; }
-            }
-            return null;
+        function shippingMethod() {
+            var checked = shippingForm.querySelector('input[name="shipping"]:checked');
+            return checked ? checked.value : "standard";
         }
 
         // Rebuilds the order summary; discounted lines show the old price struck through
         function renderSummary() {
             var list = document.getElementById("summary-lines");
-            var subtotal = 0;
-            var original = 0;
+            var t = G.cart.totals(checkoutCoupon, shippingMethod());
+            var empty = t.lines.length === 0;
             var rows = "";
-            for (var i = 0; i < cart.length; i++) {
-                var p = getProduct(cart[i].id);
-                var full = p.price * cart[i].qty;
-                var line = discountedPrice(p, checkoutCoupon) * cart[i].qty;
-                original += full;
-                subtotal += line;
-                rows += "<dt>" + brandName(p.name) + " &times; " + cart[i].qty + "</dt><dd>" +
-                    (line < full ? "<s>" + money(full) + "</s> " : "") + money(line) + "</dd>";
+
+            t.lines.forEach(function (line) {
+                rows += "<dt>" + brandName(line.product.name) + " <small>(" + line.size + ")</small> &times; " + line.qty + "</dt><dd>" +
+                    (line.total < line.full ? "<s>" + money(line.full) + "</s> " : "") + money(line.total) + "</dd>";
+            });
+            if (t.savings > 0) {
+                rows += '<dt class="discount">Coupon savings</dt><dd class="discount">&minus;' + money(t.savings) + "</dd>";
             }
-            var method = shippingForm.querySelector('input[name="shipping"]:checked');
-            var ship = SHIPPING[method ? method.value : "standard"];
-            rows += "<dt>Shipping</dt><dd>" + money(ship) + "</dd>";
-            if (original > subtotal) {
-                rows += '<dt class="discount">Coupon savings</dt><dd class="discount">&minus;' + money(original - subtotal) + "</dd>";
-            }
-            rows += '<dt class="total">Total</dt><dd class="total">' + money(subtotal + ship) + "</dd>";
+            rows += "<dt>Subtotal</dt><dd>" + money(t.subtotal) + "</dd>";
+            rows += "<dt>" + (t.method === "express" ? "Express" : "Standard") + " shipping</dt><dd>" +
+                (empty ? "&mdash;" : (t.shipping === 0 ? "Free" : money(t.shipping))) + "</dd>";
+            rows += '<dt class="total">Total</dt><dd class="total">' + money(t.total) + "</dd>";
             list.innerHTML = rows;
+
+            // An empty cart cannot be checked out
+            document.getElementById("checkout-empty").hidden = !empty;
+            document.getElementById("place-order").disabled = empty;
+            return t;
         }
 
         Array.prototype.forEach.call(shippingForm.querySelectorAll('input[name="shipping"]'), function (r) {
@@ -381,8 +365,39 @@
             var status = document.getElementById("payment-status");
             var shipOk = validateForm(shippingRules);
             var payOk = shipOk && validateForm(paymentRules);
-            if (shipOk && payOk) {
-                status.textContent = "Order placed (demo). Taking you to the confirmation page…";
+            if (shipOk && payOk && G.cart.itemCount() === 0) {
+                status.textContent = "Your cart is empty. Add an item before placing an order.";
+                status.className = "form-status is-error";
+            } else if (shipOk && payOk) {
+                var t = renderSummary();
+                var now = new Date();
+                var order = {
+                    number: "GAC-" + String(now.getFullYear()).slice(2) + String(now.getMonth() + 1).padStart(2, "0") +
+                        String(now.getDate()).padStart(2, "0") + "-" + String(now.getTime()).slice(-4),
+                    placed: now.toISOString(),
+                    lines: t.lines.map(function (line) {
+                        return { name: line.product.name, size: line.size, qty: line.qty, unit: line.unit, total: line.total };
+                    }),
+                    count: t.count,
+                    original: t.original,
+                    savings: t.savings,
+                    coupon: checkoutCoupon ? checkoutCoupon.label : "",
+                    subtotal: t.subtotal,
+                    method: t.method,
+                    shipping: t.shipping,
+                    total: t.total,
+                    // Shipping address only; the card number, expiry and security code are never saved
+                    shipTo: {
+                        name: document.getElementById("ship-name").value.trim(),
+                        street: document.getElementById("ship-street").value.trim(),
+                        city: document.getElementById("ship-city").value.trim(),
+                        state: document.getElementById("ship-state").value.trim().toUpperCase(),
+                        zip: document.getElementById("ship-zip").value.trim()
+                    }
+                };
+                G.cart.completeOrder(order);
+                paymentForm.reset();
+                status.textContent = "Order " + order.number + " placed (demo). Taking you to the confirmation page…";
                 status.className = "form-status is-ok";
                 window.setTimeout(function () { window.location.href = "confirmation.html"; }, 1200);
             } else {
@@ -391,6 +406,44 @@
             }
         });
 
+        document.addEventListener("gac:cartchange", renderSummary);
         renderSummary();
+    }
+
+    /* ---------------------------------------------------------------
+       7. Order confirmation (confirmation.html)
+       Shows the order saved in sessionStorage at checkout. It is gone
+       when the tab is closed, so personal details do not linger.
+       ------------------------------------------------------------- */
+    var orderBox = document.getElementById("order-details");
+    if (orderBox) {
+        var order = G.cart.lastOrder();
+        if (!order) {
+            document.getElementById("order-number").textContent = "No recent order found";
+            orderBox.innerHTML = '<p>Place an order from the <a href="cart.html">cart</a> to see its details here.</p>';
+        } else {
+            var placed = new Date(order.placed);
+            document.getElementById("order-number").textContent = "Order number: " + order.number;
+            var rows = order.lines.map(function (line) {
+                return "<tr><th scope=\"row\">" + brandName(line.name) + "<br><small>" + line.size + "</small></th>" +
+                    "<td>" + line.qty + "</td><td>" + money(line.unit) + "</td><td>" + money(line.total) + "</td></tr>";
+            }).join("");
+            var ship = order.shipTo;
+            orderBox.innerHTML =
+                '<p class="order-meta">Placed ' + placed.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }) +
+                " at " + placed.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) + "</p>" +
+                '<div class="table-wrap"><table class="cart-table order-table"><caption>Items in this order (' + order.count + ')</caption>' +
+                '<thead><tr><th scope="col">Product</th><th scope="col">Qty</th><th scope="col">Price</th><th scope="col">Total</th></tr></thead>' +
+                "<tbody>" + rows + "</tbody></table></div>" +
+                '<div class="order-grid">' +
+                '<dl class="order-totals">' +
+                (order.savings > 0 ? '<dt>Coupon (' + order.coupon + ')</dt><dd>&minus;' + money(order.savings) + "</dd>" : "") +
+                "<dt>Subtotal</dt><dd>" + money(order.subtotal) + "</dd>" +
+                "<dt>" + (order.method === "express" ? "Express" : "Standard") + " shipping</dt><dd>" + (order.shipping === 0 ? "Free" : money(order.shipping)) + "</dd>" +
+                '<dt class="total">Order total</dt><dd class="total">' + money(order.total) + "</dd></dl>" +
+                '<address class="ship-to"><strong>Shipping to</strong><br>' + ship.name.replace(/</g, "&lt;") + "<br>" + ship.street.replace(/</g, "&lt;") + "<br>" +
+                ship.city.replace(/</g, "&lt;") + ", " + ship.state.replace(/</g, "&lt;") + " " + ship.zip.replace(/</g, "&lt;") + "</address>" +
+                "</div>";
+        }
     }
 }());

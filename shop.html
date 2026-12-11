@@ -3,11 +3,11 @@
 <head>
     <!--
         Author:  Carrnell Baskerville
-        Date:    November 29, 2026 (last updated)
-        Course:  SDC260 Web Interface Design - Project 3.6 Make It Click (Milestone 3)
+        Date:    December 10, 2026 (last updated)
+        Course:  SDC260 Web Interface Design - Project 4.7 Smart Cart (Milestone 4)
         Page:    Shop (shop.html)
-        Purpose: Semantic HTML framework for this page of the Gym Apparel CO. store; all styling
-                 is in css/styles.css and the small enhancements are in js/main.js.
+        Purpose: Shop page. js/store.js builds every product card from js/data.js with its stock count
+                 and an Add to Cart button; sold-out items are disabled with an "Out of Stock" tooltip.
     -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,6 +25,8 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;800&amp;display=swap">
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/main.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
     <script src="js/store.js" defer></script>
 </head>
 <body>
@@ -105,7 +107,10 @@
                     <button type="button" data-filter="Caps" aria-pressed="false">Caps</button>
                     <button type="button" data-filter="Bundles" aria-pressed="false">Bundles</button>
                 </div>
-                <p id="product-count" class="product-count" aria-live="polite"></p>
+                <div class="shop-toolbar">
+                    <p id="product-count" class="product-count" aria-live="polite"></p>
+                    <button id="reset-demo" class="link-btn" type="button">Reset demo stock</button>
+                </div>
                 <!-- Product grid: js/store.js loops through the products array and fills this list -->
                 <ul id="product-grid" class="product-grid product-grid--js"></ul>
                 <noscript><p class="notice">Turn on JavaScript to see the product catalog.</p></noscript>
