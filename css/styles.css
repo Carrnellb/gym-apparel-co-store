@@ -1923,6 +1923,11 @@ textarea[aria-invalid="true"] {
     display: none !important;
 }
 
+/* A field message that reports success (for example, a coupon was applied) */
+.field-error.is-ok {
+    color: #1E5B2E;
+}
+
 /* Stock labels on product cards and the product page */
 .stock {
     margin: 0.35rem 0 0;

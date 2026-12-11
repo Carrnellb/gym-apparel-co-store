@@ -324,6 +324,7 @@
                 input.removeAttribute("aria-invalid");
                 msg.textContent = "Applied: " + checkoutCoupon.label + ".";
             }
+            msg.classList.toggle("is-ok", checkoutCoupon !== null); // green for a success, red for a problem
             renderSummary();
         });
 
