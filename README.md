@@ -4,7 +4,7 @@ Front-end website for **Gym Apparel CO. LLC**, an athletic brand that sells bask
 
 **Author:** Carrnell Baskerville
 **Started:** November 15, 2026
-**Last updated:** December 13, 2026 (Project 5.5 Grand Opening: Milestone 5, release v1.0.1)
+**Last updated:** December 13, 2026 (Project 5.5 Grand Opening: Milestone 5, release v1.0.2)
 **Live site:** https://carrnellb.github.io/gym-apparel-co-store/
 
 > **Logo animation audio (updated December 13, 2026):** `media/logo-animation.mp4` now carries the brand's own soundtrack: Carrnell Baskerville's recorded chant with music and sound effects made under a commercial ElevenLabs license. The old commercial track and movie clip are gone.
@@ -65,7 +65,7 @@ gym-apparel-co-store/
 └── media/                logo animation video
 ```
 
-Every page loads its CSS and JavaScript with a version number (for example `css/styles.css?v=1.0.1`). Raise the number after a change so browsers and GitHub Pages stop serving the old cached copy.
+Every page loads its CSS and JavaScript with a version number (for example `css/styles.css?v=1.0.2`). Raise the number after a change so browsers and GitHub Pages stop serving the old cached copy.
 
 ## Network Connection Test (Milestone 5)
 
@@ -92,8 +92,8 @@ Every page loads its CSS and JavaScript with a version number (for example `css/
 | 2. Store Homepage + page framework | Nov 22, 2026 | Semantic HTML for all 7 pages, external stylesheet, responsive layout, motion | Complete |
 | 3. Shop, forms and validation | Nov 29, 2026 | Product data for all items, JavaScript product loop, coupons, contact/shipping/purchase forms with validation | Complete (Project 3.6) |
 | 4. Cart and Checkout | Dec 6, 2026 | Saved cart, quantity controls, inventory awareness, checkout totals, order confirmation details | Complete (Project 4.7, Dec 10) |
-| 5. Polish and launch | Dec 13, 2026 | Network Connection Test page, local hosting, accessibility and contrast review, browser and phone testing, cache-busting version numbers, Grand Opening promotion, original logo animation soundtrack, photos and stock for The Claw and The Black Claw, release v1.0.1 | Complete (Project 5.5) |
-| 6. After launch | Jan 2027 | Photos and stock for Gurl Soxx and the trucker hat; stock tracked by size; Shopify/GoDaddy storefront | Planned |
+| 5. Polish and launch | Dec 13, 2026 | Network Connection Test page, local hosting, accessibility and contrast review, browser and phone testing, cache-busting version numbers, Grand Opening promotion, original logo animation soundtrack, photos and stock for The Claw and The Black Claw, stock tracked by size, release v1.0.2 | Complete (Project 5.5) |
+| 6. After launch | Jan 2027 | Product photos and stock for Gurl Soxx and the trucker hat (only design sketches and a worksheet exist so far); Shopify/GoDaddy storefront | Planned |
 
 ## Demo coupon codes
 
@@ -106,15 +106,15 @@ Every page loads its CSS and JavaScript with a version number (for example `css/
 
 Codes are not case sensitive. Any other code is rejected with a message. The checkout card field accepts the standard test number 4111 1111 1111 1111.
 
-## Cart and inventory (Milestone 4)
+## Cart and inventory (Milestones 4 and 5)
 
 | Saved where | Key | What is stored |
 |---|---|---|
 | `localStorage` | `gacCart` | Product ID, size and quantity for each line (no prices: prices always come from `js/data.js`) |
-| `localStorage` | `gacStock` | Units still available for each product |
+| `localStorage` | `gacSizeStock` | Units still available for each product, counted separately for each size (Milestone 5) |
 | `sessionStorage` | `gacLastOrder` | The last demo order for the confirmation page; cleared when the tab closes. Card details are never stored. |
 
-- Adding an item lowers its available stock; removing it or lowering the quantity puts the units back.
+- Stock is tracked **by size** (for example Gym Soxx S/M and L/XL). Adding an item lowers the stock of the size chosen; removing it or lowering the quantity puts those units back. The product page shows the count for the selected size, and the shop card shows all sizes added up.
 - At 0 the Add to Cart button is disabled and an **Out of Stock** tooltip follows the cursor.
 - Standard shipping is free once the subtotal (after coupons) reaches $75; otherwise $5.99. Express is $14.99.
 - Placing an order keeps the sold units out of stock. **Reset demo stock** on the Shop page restores the starting counts.

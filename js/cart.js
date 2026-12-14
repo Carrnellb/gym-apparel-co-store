@@ -1,8 +1,8 @@
 /* ==========================================================================
    Gym Apparel CO. Online Store - shopping cart and inventory awareness
-   Assignment:   SDC260 Project 4.7 "Smart Cart" (Milestone 4)
+   Assignment:   SDC260 Project 5.5 "Grand Opening" (Milestone 5; cart built in 4.7)
    Developer:    Carrnell Baskerville
-   Last updated: December 10, 2026
+   Last updated: December 13, 2026 (stock is now tracked by size)
 
    Purpose: Runs on every page. It keeps the shopping cart and the available
    stock in localStorage so they survive refreshes and closed browsers,
@@ -13,7 +13,7 @@
    Storage (what is saved in the browser, and why it is safe to save):
      localStorage  "gacCart"       [{ id, size, qty }]  product IDs only; prices
                                    always come from the catalog, never from storage
-     localStorage  "gacStock"      { productId: units available }
+     localStorage  "gacSizeStock"  { productId: { size: units available } }  (stock by size, Milestone 5)
      sessionStorage "gacLastOrder" the last demo order for the confirmation page
                                    (no card details are ever stored)
 
@@ -35,7 +35,7 @@
     if (!G) { return; } // js/data.js must load first
 
     var CART_KEY = "gacCart";
-    var STOCK_KEY = "gacStock";
+    var STOCK_KEY = "gacSizeStock";    // stock is tracked per size (Milestone 5); the old "gacStock" key is no longer read
     var ORDER_KEY = "gacLastOrder";
     var MAX_PER_LINE = 10; // most units of one item allowed in a single order
 
@@ -71,9 +71,20 @@
        The starting stock comes from the catalog. Once the shopper starts
        adding items, the current counts are saved in localStorage.
        ------------------------------------------------------------- */
+    // Each product holds one count per size. stockBySize in js/data.js sets the split;
+    // without it the total stock is shared out evenly (any remainder goes to the first sizes).
     function defaultStock() {
         var counts = {};
-        G.products.forEach(function (p) { counts[p.id] = p.stock; });
+        G.products.forEach(function (p) {
+            var bySize = {};
+            var base = Math.floor(p.stock / p.sizes.length);
+            var extra = p.stock % p.sizes.length;
+            p.sizes.forEach(function (size, i) {
+                var preset = p.stockBySize && p.stockBySize[size];
+                bySize[size] = typeof preset === "number" ? preset : base + (i < extra ? 1 : 0);
+            });
+            counts[p.id] = bySize;
+        });
         return counts;
     }
 
@@ -82,10 +93,14 @@
         var saved = readJSON(localStorage, STOCK_KEY, null);
         if (saved && typeof saved === "object") {
             Object.keys(counts).forEach(function (id) {
-                var n = saved[id];
-                if (typeof n === "number" && n >= 0 && Math.floor(n) === n) {
-                    counts[id] = n;
-                }
+                var sizes = saved[id];
+                if (!sizes || typeof sizes !== "object") { return; }
+                Object.keys(counts[id]).forEach(function (size) {
+                    var n = sizes[size];
+                    if (typeof n === "number" && n >= 0 && Math.floor(n) === n) {
+                        counts[id][size] = n;     // keep only whole, non-negative counts for real sizes
+                    }
+                });
             });
         }
         return counts;
@@ -93,9 +108,20 @@
 
     var stock = loadStock();
 
-    // Units of one product that are still available to add
-    function available(id) {
-        return stock[id] || 0;
+    // Units still available: for one size when a size is given, otherwise all sizes added up
+    function available(id, size) {
+        var bySize = stock[id];
+        if (!bySize) { return 0; }
+        if (size !== undefined) { return bySize[size] || 0; }
+        return Object.keys(bySize).reduce(function (sum, s) { return sum + bySize[s]; }, 0);
+    }
+
+    // First size that still has stock (used by the shop's one-click Add to Cart)
+    function firstSizeInStock(product) {
+        for (var i = 0; i < product.sizes.length; i++) {
+            if (available(product.id, product.sizes[i]) > 0) { return product.sizes[i]; }
+        }
+        return product.sizes[0];
     }
 
     /* ---------------------------------------------------------------
@@ -149,7 +175,7 @@
 
         var index = findLine(id, size);
         var inCart = index >= 0 ? cart[index].qty : 0;
-        var room = Math.min(available(id), MAX_PER_LINE - inCart);
+        var room = Math.min(available(id, size), MAX_PER_LINE - inCart);
         var adding = Math.max(0, Math.min(Math.floor(qty) || 1, room));
         if (adding === 0) { return 0; }
 
@@ -158,7 +184,7 @@
         } else {
             cart.push({ id: id, size: size, qty: adding });
         }
-        stock[id] -= adding;          // reserve the units so the next shopper can't take them
+        stock[id][size] -= adding;    // reserve the units of this size so the next shopper can't take them
         commit();
         return adding;
     }
@@ -170,10 +196,10 @@
         var target = Math.max(0, Math.floor(Number(newQty)) || 0);
         var change = target - line.qty;
         if (change > 0) {
-            change = Math.min(change, available(line.id), MAX_PER_LINE - line.qty);
+            change = Math.min(change, available(line.id, line.size), MAX_PER_LINE - line.qty);
         }
         line.qty += change;
-        stock[line.id] -= change;     // adding more lowers stock; fewer gives it back
+        stock[line.id][line.size] -= change;   // adding more lowers this size's stock; fewer gives it back
         if (line.qty <= 0) { cart.splice(index, 1); }
         commit();
     }
@@ -182,7 +208,7 @@
     function removeLine(index) {
         var line = cart[index];
         if (!line) { return null; }
-        stock[line.id] += line.qty;
+        stock[line.id][line.size] += line.qty;
         cart.splice(index, 1);
         commit();
         return line;
@@ -191,7 +217,7 @@
     // Empties the cart, returns every unit to stock, and hands back the old lines (for Undo)
     function clearCart() {
         var removed = cart.slice();
-        removed.forEach(function (line) { stock[line.id] += line.qty; });
+        removed.forEach(function (line) { stock[line.id][line.size] += line.qty; });
         cart = [];
         commit();
         return removed;
@@ -342,7 +368,7 @@
         var product = G.getProduct(button.getAttribute("data-add-id"));
         if (!product) { return; }
 
-        var added = addItem(product.id, product.sizes[0], 1);
+        var added = addItem(product.id, firstSizeInStock(product), 1);
         if (added > 0) {
             showToast("Added to cart: <strong>" + G.brandName(product.name) + "</strong>", "View cart", function () {
                 window.location.href = "cart.html";
@@ -369,8 +395,8 @@
             var media = p.image
                 ? '<img src="' + p.image + '" alt="" width="64" height="64">'
                 : '<span class="cart-thumb" aria-hidden="true">' + G.brandName(p.line) + "</span>";
-            var maxQty = Math.min(line.qty + available(p.id), MAX_PER_LINE);
-            var left = available(p.id);
+            var maxQty = Math.min(line.qty + available(p.id, line.size), MAX_PER_LINE);
+            var left = available(p.id, line.size);
 
             rows += "<tr>" +
                 '<th scope="row"><div class="cart-item">' + media +
@@ -380,7 +406,7 @@
                 '<button type="button" data-qty="down" data-index="' + i + '" aria-label="Decrease quantity of ' + plainName + '">&minus;</button>' +
                 '<input type="number" min="0" max="' + maxQty + '" value="' + line.qty + '" data-index="' + i + '" aria-label="Quantity of ' + plainName + '" inputmode="numeric">' +
                 '<button type="button" data-qty="up" data-index="' + i + '" aria-label="Increase quantity of ' + plainName + '"' + (line.qty >= maxQty ? " disabled" : "") + ">+</button>" +
-                "</div><small class=\"stock-note\">" + (left === 0 ? "No more in stock" : left + " more available") + "</small></td>" +
+                "</div><small class=\"stock-note\">" + (left === 0 ? "No more in this size" : left + " more in " + line.size) + "</small></td>" +
                 "<td>" + G.money(line.total) + "</td>" +
                 '<td><button type="button" class="link-btn" data-remove="' + i + '">Remove<span class="sr-only"> ' + plainName + "</span></button></td>" +
                 "</tr>";
@@ -471,13 +497,17 @@
     var productPage = document.getElementById("product-detail");
 
     function renderProductStock(product) {
-        var left = available(product.id);
+        var size = document.getElementById("size").value;
+        var left = available(product.id, size);
         var stockText = document.getElementById("pd-stock");
         var addBtn = document.getElementById("pd-add");
         var qtyInput = document.getElementById("qty");
         var wrapper = document.getElementById("pd-buy");
 
-        stockText.textContent = left > 0 ? "In stock: " + left + " available" : "Out of Stock";
+        var multi = product.sizes.length > 1;
+        stockText.textContent = left > 0
+            ? "In stock: " + left + " available" + (multi ? " in " + size : "")
+            : (multi && available(product.id) > 0 ? "Out of Stock in " + size + ". Try another size." : "Out of Stock");
         stockText.className = "stock " + (left > 0 ? (left <= 3 ? "stock--low" : "stock--in") : "stock--out");
         qtyInput.max = Math.max(1, Math.min(left, MAX_PER_LINE));
         if (Number(qtyInput.value) > Number(qtyInput.max)) { qtyInput.value = qtyInput.max; }
@@ -530,6 +560,8 @@
             }
         });
 
+        sizeSelect.value = firstSizeInStock(product);
+        sizeSelect.addEventListener("change", function () { renderProductStock(product); });   // each size has its own count
         document.addEventListener("gac:cartchange", function () { renderProductStock(product); });
         renderProductStock(product);
     }

@@ -33,11 +33,11 @@
           about: "The claw edition of the Gym Ball: red claw marks spread like wings around the gold Gym Ball wordmark, with the black gym rat on the panel below. Evolved composite leather, indoor size 7." },
         { id: "GB-004", name: "Gym Ball — The Black Claw", line: "Gym Ball", price: 54.99, stock: 4, sizes: ["Size 7 (29.5 in.)"], detail: "Indoor size 7, black claw edition", image: "images/gym-ball-black-claw.jpg", alt: "Black Gym Ball with red claw wings around the gold Gym Ball wordmark and the gold gym rat below", badge: "New",
           about: "The blacked-out claw edition: red claw wings and a gold foil Gym Ball wordmark on black composite leather, with the gold gym rat below. Indoor size 7." },
-        { id: "GS-001", name: "Gym Soxx Compression — Black/Grey", line: "Soxx", price: 17.99, stock: 24, sizes: ["S/M", "L/XL"], detail: "Mid-calf, men's and unisex", image: "images/gym-soxx-black.jpg", alt: "Pair of black and grey Gym Soxx compression socks", badge: "Compression",
+        { id: "GS-001", name: "Gym Soxx Compression — Black/Grey", line: "Soxx", price: 17.99, stock: 24, sizes: ["S/M", "L/XL"], stockBySize: { "S/M": 10, "L/XL": 14 }, detail: "Mid-calf, men's and unisex", image: "images/gym-soxx-black.jpg", alt: "Pair of black and grey Gym Soxx compression socks", badge: "Compression",
           about: "Mid-calf compression socks in black and grey for training days and game days." },
-        { id: "GS-002", name: "Gym Soxx Compression — White/Grey", line: "Soxx", price: 17.99, stock: 24, sizes: ["S/M", "L/XL"], detail: "Mid-calf, gold rat logo", image: "images/gym-soxx-white.jpg", alt: "Pair of white and grey Gym Soxx compression socks with a gold rat logo", badge: "",
+        { id: "GS-002", name: "Gym Soxx Compression — White/Grey", line: "Soxx", price: 17.99, stock: 24, sizes: ["S/M", "L/XL"], stockBySize: { "S/M": 12, "L/XL": 12 }, detail: "Mid-calf, gold rat logo", image: "images/gym-soxx-white.jpg", alt: "Pair of white and grey Gym Soxx compression socks with a gold rat logo", badge: "",
           about: "White and grey compression socks with the gold gym rat on the side." },
-        { id: "GS-003", name: "Gym Soxx Embroidered Cuff — 3-Pack", line: "Soxx", price: 44.99, stock: 10, sizes: ["S/M", "L/XL"], detail: "Embroidered rat on every cuff", image: "images/gym-soxx-embroidery.jpg", alt: "Gym Soxx cuffs with the embroidered gym rat", badge: "Best value",
+        { id: "GS-003", name: "Gym Soxx Embroidered Cuff — 3-Pack", line: "Soxx", price: 44.99, stock: 10, sizes: ["S/M", "L/XL"], stockBySize: { "S/M": 4, "L/XL": 6 }, detail: "Embroidered rat on every cuff", image: "images/gym-soxx-embroidery.jpg", alt: "Gym Soxx cuffs with the embroidered gym rat", badge: "Best value",
           about: "Three pairs with the gym rat embroidered on every cuff. The best value in the Soxx line." },
         { id: "GU-001", name: "Gurl Soxx — Women's Athletic", line: "Soxx", price: 17.99, stock: 0, sizes: ["S/M", "L/XL"], detail: "Women's crew, cushioned sole", image: "", alt: "", badge: "Coming soon",
           about: "Women's athletic crew socks with a cushioned sole. Coming with the next production run." },
@@ -47,7 +47,7 @@
           about: "The black snapback with the gym rat stitched in gold thread." },
         { id: "CP-003", name: "Logo Trucker Hat", line: "Caps", price: 27.99, stock: 0, sizes: ["One size (adjustable)"], detail: "Mesh back, curved brim", image: "", alt: "", badge: "Coming soon",
           about: "Curved-brim trucker with a mesh back. Coming with the next production run." },
-        { id: "BN-001", name: "Gym Rat Starter Bundle", line: "Bundles", price: 89.99, stock: 2, sizes: ["Soxx S/M", "Soxx L/XL"], detail: "Gym Ball + 2 pairs Gym Soxx + cap", image: "images/rat-mark.png", alt: "Gold gym rat logo mark", badge: "Bundle",
+        { id: "BN-001", name: "Gym Rat Starter Bundle", line: "Bundles", price: 89.99, stock: 2, sizes: ["Soxx S/M", "Soxx L/XL"], stockBySize: { "Soxx S/M": 1, "Soxx L/XL": 1 }, detail: "Gym Ball + 2 pairs Gym Soxx + cap", image: "images/rat-mark.png", alt: "Gold gym rat logo mark", badge: "Bundle",
           about: "A Gym Ball, two pairs of Gym Soxx and a logo cap in one kit, for less than buying them separately." }
     ];
 
