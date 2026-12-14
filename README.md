@@ -65,7 +65,7 @@ gym-apparel-co-store/
 └── media/                logo animation video
 ```
 
-Every page loads its CSS and JavaScript with a version number (for example `css/styles.css?v=1.0.2`). Raise the number after a change so browsers and GitHub Pages stop serving the old cached copy.
+Every page loads its CSS and JavaScript with a version number (for example `css/styles.css?v=1.0.3`). Raise the number after a change so browsers and GitHub Pages stop serving the old cached copy.
 
 ## Network Connection Test (Milestone 5)
 
@@ -127,7 +127,8 @@ Codes are not case sensitive. Any other code is rejected with a message. The che
 | Accessibility (WCAG 2.0, 2.1 and 2.2 A/AA rules) on all 8 pages | axe-core 4 in Chromium, animations settled | 0 violations on every page |
 | JavaScript errors and broken images on all 8 pages | Chromium at 1366 px and 390 px (phone) | No script errors, no broken images |
 | Phone width (390 px) | Chromium | No sideways scrolling on any page |
-| Network Connection Test | Local server (`http://127.0.0.1:3000`) and GitHub Pages | Correct host, port, protocol and last launch; values refresh every second |
+| Network Connection Test | VS Code Live Preview (`http://127.0.0.1:3000`) and GitHub Pages | Correct host, port, protocol and last launch; values refresh every second |
+| Cross-browser check | Chrome, Microsoft Edge and Firefox on Windows | All pass; Firefox wrapped the long host name, fixed with a `clamp()` font size (v1.0.3) |
 
 ## Brand Colors
 
