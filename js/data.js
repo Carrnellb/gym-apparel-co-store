@@ -1,8 +1,8 @@
 /* ==========================================================================
    Gym Apparel CO. Online Store - shared catalog data and helpers
-   Assignment:   SDC260 Project 4.7 "Smart Cart" (Milestone 4)
+   Assignment:   SDC260 Project 5.5 "Grand Opening" (Milestone 5)
    Developer:    Carrnell Baskerville
-   Last updated: December 10, 2026
+   Last updated: December 13, 2026 (The Claw and The Black Claw now have photos and stock)
 
    Purpose: One place for the product catalog, the coupon codes and the small
    helper functions that every page uses. js/cart.js (cart and inventory) and
@@ -29,10 +29,10 @@
           about: "Built for indoor courts and the players who live on them. The black cover carries the gold gym rat front and center, with the Gym Apparel CO. wordmark beneath." },
         { id: "GB-002", name: "Gym Ball — The Original", line: "Gym Ball", price: 49.99, stock: 8, sizes: ["Size 7 (29.5 in.)"], detail: "Indoor size 7, classic orange", image: "images/gym-ball-original.jpg", alt: "Orange Gym Ball basketball with the black gym rat logo", badge: "",
           about: "The classic orange ball that started it all, with the black gym rat logo on a composite indoor cover." },
-        { id: "GB-003", name: "Gym Ball — The Claw", line: "Gym Ball", price: 54.99, stock: 0, sizes: ["Size 7 (29.5 in.)"], detail: "Indoor size 7, claw-mark graphic", image: "", alt: "", badge: "Coming soon",
-          about: "The claw-mark edition of the Gym Ball. Photos and stock arrive with the next production run." },
-        { id: "GB-004", name: "Gym Ball — The Black Claw", line: "Gym Ball", price: 54.99, stock: 0, sizes: ["Size 7 (29.5 in.)"], detail: "Indoor size 7, black claw edition", image: "", alt: "", badge: "Coming soon",
-          about: "A blacked-out take on the claw edition. Photos and stock arrive with the next production run." },
+        { id: "GB-003", name: "Gym Ball — The Claw", line: "Gym Ball", price: 54.99, stock: 6, sizes: ["Size 7 (29.5 in.)"], detail: "Indoor size 7, claw-wing graphic", image: "images/gym-ball-claw.jpg", alt: "Orange Gym Ball with red claw wings around the gold Gym Ball wordmark and the black gym rat below", badge: "New",
+          about: "The claw edition of the Gym Ball: red claw marks spread like wings around the gold Gym Ball wordmark, with the black gym rat on the panel below. Evolved composite leather, indoor size 7." },
+        { id: "GB-004", name: "Gym Ball — The Black Claw", line: "Gym Ball", price: 54.99, stock: 4, sizes: ["Size 7 (29.5 in.)"], detail: "Indoor size 7, black claw edition", image: "images/gym-ball-black-claw.jpg", alt: "Black Gym Ball with red claw wings around the gold Gym Ball wordmark and the gold gym rat below", badge: "New",
+          about: "The blacked-out claw edition: red claw wings and a gold foil Gym Ball wordmark on black composite leather, with the gold gym rat below. Indoor size 7." },
         { id: "GS-001", name: "Gym Soxx Compression — Black/Grey", line: "Soxx", price: 17.99, stock: 24, sizes: ["S/M", "L/XL"], detail: "Mid-calf, men's and unisex", image: "images/gym-soxx-black.jpg", alt: "Pair of black and grey Gym Soxx compression socks", badge: "Compression",
           about: "Mid-calf compression socks in black and grey for training days and game days." },
         { id: "GS-002", name: "Gym Soxx Compression — White/Grey", line: "Soxx", price: 17.99, stock: 24, sizes: ["S/M", "L/XL"], detail: "Mid-calf, gold rat logo", image: "images/gym-soxx-white.jpg", alt: "Pair of white and grey Gym Soxx compression socks with a gold rat logo", badge: "",

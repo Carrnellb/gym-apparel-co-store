@@ -4,10 +4,10 @@ Front-end website for **Gym Apparel CO. LLC**, an athletic brand that sells bask
 
 **Author:** Carrnell Baskerville
 **Started:** November 15, 2026
-**Last updated:** December 13, 2026 (Project 5.5 Grand Opening: Milestone 5, release v1.0.0)
+**Last updated:** December 13, 2026 (Project 5.5 Grand Opening: Milestone 5, release v1.0.1)
 **Live site:** https://carrnellb.github.io/gym-apparel-co-store/
 
-> **Known issue. Replace before launch:** the homepage logo animation (`media/logo-animation.mp4`) still carries its original soundtrack, a commercial powerlifting track and a movie clip. It is allowed only while this site is an unpublished course prototype. Replace it with original or licensed audio before the store goes live.
+> **Logo animation audio (updated December 13, 2026):** `media/logo-animation.mp4` now carries the brand's own soundtrack: Carrnell Baskerville's recorded chant with music and sound effects made under a commercial ElevenLabs license. The old commercial track and movie clip are gone.
 
 ## Purpose
 
@@ -37,7 +37,7 @@ The cart is saved with `localStorage`, so it survives refreshes and closed brows
 | Page | File | Status after Milestone 5 |
 |---|---|---|
 | Store Homepage | `index.html` | Complete: header, hero with logo animation, category cards, featured products, brand story, email sign-up, footer |
-| Shop | `shop.html` | 12 products built by a JavaScript loop, stock count and Add to Cart on every card, sold-out cards disabled with an "Out of Stock" cursor tooltip, line filters, coupon box, Reset demo stock |
+| Shop | `shop.html` | 12 products built by a JavaScript loop (The Claw and The Black Claw now have photos and stock), stock count and Add to Cart on every card, sold-out cards disabled with an "Out of Stock" cursor tooltip, line filters, coupon box, Reset demo stock |
 | Product Detail | `product.html?id=GB-001` | Reads the product ID from the address and fills the page from the catalog: photo, price, stock left, sizes, quantity, Add to Cart |
 | Cart | `cart.html` | Saved cart with names, sizes, prices, +/- quantity controls, Remove, Clear Cart (with Undo), running total, free-shipping meter, Proceed to Checkout |
 | Checkout | `checkout.html` | Validated shipping and purchase forms, order summary from the real cart, coupons, free standard shipping at $75, empty-cart guard; placing the order saves it and empties the cart |
@@ -65,7 +65,7 @@ gym-apparel-co-store/
 └── media/                logo animation video
 ```
 
-Every page loads its CSS and JavaScript with a version number (for example `css/styles.css?v=1.0.0`). Raise the number after a change so browsers and GitHub Pages stop serving the old cached copy.
+Every page loads its CSS and JavaScript with a version number (for example `css/styles.css?v=1.0.1`). Raise the number after a change so browsers and GitHub Pages stop serving the old cached copy.
 
 ## Network Connection Test (Milestone 5)
 
@@ -92,8 +92,8 @@ Every page loads its CSS and JavaScript with a version number (for example `css/
 | 2. Store Homepage + page framework | Nov 22, 2026 | Semantic HTML for all 7 pages, external stylesheet, responsive layout, motion | Complete |
 | 3. Shop, forms and validation | Nov 29, 2026 | Product data for all items, JavaScript product loop, coupons, contact/shipping/purchase forms with validation | Complete (Project 3.6) |
 | 4. Cart and Checkout | Dec 6, 2026 | Saved cart, quantity controls, inventory awareness, checkout totals, order confirmation details | Complete (Project 4.7, Dec 10) |
-| 5. Polish and launch | Dec 13, 2026 | Network Connection Test page, local hosting, accessibility and contrast review, browser and phone testing, cache-busting version numbers, Grand Opening promotion, release v1.0.0 | Complete (Project 5.5) |
-| 6. After launch | Jan 2027 | Final photos for The Claw, The Black Claw, Gurl Soxx and the trucker hat; stock tracked by size; original logo animation soundtrack; Edge and Firefox testing on Windows | Planned |
+| 5. Polish and launch | Dec 13, 2026 | Network Connection Test page, local hosting, accessibility and contrast review, browser and phone testing, cache-busting version numbers, Grand Opening promotion, original logo animation soundtrack, photos and stock for The Claw and The Black Claw, release v1.0.1 | Complete (Project 5.5) |
+| 6. After launch | Jan 2027 | Photos and stock for Gurl Soxx and the trucker hat; stock tracked by size; Shopify/GoDaddy storefront | Planned |
 
 ## Demo coupon codes
 
