@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+        Author:  Carrnell Baskerville
+        Date:    December 13, 2026 (last updated)
+        Course:  SDC260 Web Interface Design - Project 5.5 Grand Opening (Milestone 5)
+        Page:    Network Connection Test (network.html)
+        Purpose: Shows the local host name, communication port, transmission protocol and the
+                 last time the site was launched. js/network.js reads these from the page's own
+                 address, saves each launch in a cookie, and refreshes every reading once a second
+                 while the page is served by a live server (VS Code Live Preview or GitHub Pages).
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Connection Test | Gym Apparel CO.</title>
+    <meta name="description" content="Network Connection Test for the Gym Apparel CO. store: local host name, port, protocol and last launch time.">
+    <meta name="theme-color" content="#0F0E0C">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Gym Apparel CO.">
+    <meta property="og:title" content="Network Connection Test | Gym Apparel CO.">
+    <meta property="og:description" content="Network Connection Test for the Gym Apparel CO. store: local host name, port, protocol and last launch time.">
+    <link rel="icon" type="image/png" href="images/favicon-64.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;800&amp;display=swap">
+    <link rel="stylesheet" href="css/styles.css?v=1.0.0">
+    <script src="js/main.js?v=1.0.0" defer></script>
+    <script src="js/data.js?v=1.0.0" defer></script>
+    <script src="js/cart.js?v=1.0.0" defer></script>
+    <script src="js/network.js?v=1.0.0" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Announcement bar: scrolling ticker and the "Pause motion" switch -->
+    <div class="promo-bar">
+        <div class="ticker" role="region" aria-label="Store announcements">
+            <ul class="ticker__track is-looping">
+                <li>Grand Opening: 15% off with code GRANDOPEN15</li>
+                <li><span class="rg">G</span>ym Ball &middot; indoor size 7</li>
+                <li><span class="rg">G</span>ym Soxx compression</li>
+                <li><span class="rg">G</span>url Soxx &middot; coming soon</li>
+                <li>Embroidered logo caps</li>
+                <li>Each Rep. 1 Focus. 1 Goal.</li>
+                <!-- Second copy makes the loop seamless; screen readers skip it -->
+                <li aria-hidden="true">Grand Opening: 15% off with code GRANDOPEN15</li>
+                <li aria-hidden="true"><span class="rg">G</span>ym Ball &middot; indoor size 7</li>
+                <li aria-hidden="true"><span class="rg">G</span>ym Soxx compression</li>
+                <li aria-hidden="true"><span class="rg">G</span>url Soxx &middot; coming soon</li>
+                <li aria-hidden="true">Embroidered logo caps</li>
+                <li aria-hidden="true">Each Rep. 1 Focus. 1 Goal.</li>
+            </ul>
+        </div>
+        <input type="checkbox" id="motion-toggle" class="motion-toggle__input">
+        <label for="motion-toggle" class="motion-toggle">Pause motion</label>
+    </div>
+
+    <header class="site-header">
+        <div class="container header__inner">
+            <a class="brand" href="index.html">
+                <img src="images/logo-gym-apparel-co.png" alt="Gym Apparel CO. home" width="114" height="64">
+            </a>
+            <nav class="main-nav" aria-label="Main">
+                <ul class="nav__list">
+                    <li><a href="shop.html">Shop All</a></li>
+                    <li><a href="shop.html#gym-ball"><span class="rg">G</span>ym Ball</a></li>
+                    <li><a href="shop.html#soxx">Soxx</a></li>
+                    <li><a href="shop.html#caps">Caps</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="about.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <a class="cart-link" href="cart.html">Cart <span class="cart-count" aria-hidden="true">0</span><span class="sr-only">, 0 items</span></a>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-banner" aria-labelledby="page-title">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                    <li><a href="index.html">Home</a></li>
+                    <li><span aria-current="page">Network Test</span></li>
+                    </ol>
+                </nav>
+                <h1 id="page-title" class="enter">Network Connection Test</h1>
+                <p class="enter enter--2">Checks how this store is being served right now: as a static file, from a local server on this computer, or from a public web host.</p>
+            </div>
+        </section>
+
+        <!-- STEP: Network Connection Test. js/network.js fills every value with id="net-..." -->
+        <section class="section net-test" id="net-test" aria-labelledby="telemetry-title" data-mode="checking">
+            <div class="container">
+
+                <!-- Connection status banner: green when live, amber for a static file, red when the server stops answering -->
+                <div class="net-status" role="status" aria-live="polite">
+                    <span class="net-status__light" aria-hidden="true"></span>
+                    <div>
+                        <p class="net-status__label" id="net-status">Checking connection&hellip;</p>
+                        <p class="net-status__detail" id="net-status-detail">Reading the page address.</p>
+                    </div>
+                </div>
+
+                <h2 id="telemetry-title" class="title-bar">Live Telemetry</h2>
+
+                <!-- The four required readings -->
+                <dl class="net-grid">
+                    <div class="net-card net-card--key">
+                        <dt>Local Host Name</dt>
+                        <dd id="net-host">&mdash;</dd>
+                        <dd class="net-card__note" id="net-host-type"></dd>
+                    </div>
+                    <div class="net-card net-card--key">
+                        <dt>Current Communication Port</dt>
+                        <dd id="net-port">&mdash;</dd>
+                        <dd class="net-card__note" id="net-port-note"></dd>
+                    </div>
+                    <div class="net-card net-card--key">
+                        <dt>Current Transmission Protocol</dt>
+                        <dd id="net-protocol">&mdash;</dd>
+                        <dd class="net-card__note" id="net-protocol-note"></dd>
+                    </div>
+                    <div class="net-card net-card--key">
+                        <dt>Last Time Launched</dt>
+                        <dd id="net-last">&mdash;</dd>
+                        <dd class="net-card__note" id="net-last-note"></dd>
+                    </div>
+                </dl>
+
+                <!-- Extra readings that refresh every second while the page is live -->
+                <h3 class="net-subtitle">Session Readings</h3>
+                <dl class="net-grid net-grid--small">
+                    <div class="net-card"><dt>System Date &amp; Time</dt><dd id="net-clock">&mdash;</dd></div>
+                    <div class="net-card"><dt>This Launch</dt><dd id="net-this">&mdash;</dd></div>
+                    <div class="net-card"><dt>Session Uptime</dt><dd id="net-uptime">&mdash;</dd></div>
+                    <div class="net-card"><dt>Browser Online</dt><dd id="net-online">&mdash;</dd></div>
+                    <div class="net-card"><dt>Server Response</dt><dd id="net-latency">&mdash;</dd></div>
+                    <div class="net-card"><dt>Checks Run</dt><dd id="net-checks">0</dd></div>
+                    <div class="net-card net-card--wide"><dt>Full Address (Origin)</dt><dd id="net-origin">&mdash;</dd></div>
+                </dl>
+
+                <div class="net-actions">
+                    <button class="btn btn--gold" id="net-run" type="button">Run Test Again</button>
+                    <button class="link-btn" id="net-clear" type="button">Clear launch history</button>
+                </div>
+
+                <!-- Rolling log of the last connection checks -->
+                <h3 class="net-subtitle">Connection Log</h3>
+                <ol class="net-log" id="net-log" aria-label="Most recent connection checks"></ol>
+
+                <!-- Teaching note: the three ways a site can be opened (Week 5 objective) -->
+                <h3 class="net-subtitle">How to Read This Page</h3>
+                <ul class="net-modes">
+                    <li><strong>Static file</strong> (<code>file:</code>): opened straight from the folder. There is no host name or port, and no server answers.</li>
+                    <li><strong>Local server</strong> (<code>http://127.0.0.1:3000</code>): VS Code Live Preview serves the folder on this computer only.</li>
+                    <li><strong>Public web host</strong> (<code>https://carrnellb.github.io</code>): GitHub Pages serves the same files to anyone on the internet over port 443.</li>
+                </ul>
+                <noscript><p class="notice">Turn on JavaScript to run the network test.</p></noscript>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer__grid">
+            <div class="footer__brand">
+                <a href="index.html"><img src="images/logo-gym-apparel-co.png" alt="Gym Apparel CO. home" width="200" height="112" loading="lazy"></a>
+                <p>Gear for the gym rat: basketballs, compression socks and embroidered caps for the ones who show up and put in the work.</p>
+            </div>
+            <nav aria-label="Shop links">
+                <h2>Shop</h2>
+                <ul>
+                    <li><a href="shop.html">Shop All</a></li>
+                    <li><a href="shop.html#gym-ball"><span class="rg">G</span>ym Ball</a></li>
+                    <li><a href="shop.html#soxx"><span class="rg">G</span>ym Soxx &amp; <span class="rg">G</span>url Soxx</a></li>
+                    <li><a href="shop.html#caps">Logo Caps</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Company links">
+                <h2>Company</h2>
+                <ul>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="about.html#contact">Contact</a></li>
+                    <li><a href="about.html#faq">FAQ</a></li>
+                    <li><a href="network.html">Network Test</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Order links">
+                <h2>Orders</h2>
+                <ul>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="checkout.html">Checkout</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="container footer__bottom">
+            <p>&copy; 2026 <span class="rg">G</span>ym Apparel CO. LLC. Demo storefront built for SDC260. Not open for orders; prices shown are samples.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

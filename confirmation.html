@@ -3,8 +3,8 @@
 <head>
     <!--
         Author:  Carrnell Baskerville
-        Date:    December 10, 2026 (last updated)
-        Course:  SDC260 Web Interface Design - Project 4.7 Smart Cart (Milestone 4)
+        Date:    December 13, 2026 (last updated)
+        Course:  SDC260 Web Interface Design - Project 5.5 Grand Opening (Milestone 5)
         Page:    Order Confirmation (confirmation.html)
         Purpose: Order confirmation. js/store.js shows the order number, date, items, totals and shipping
                  address saved at checkout (sessionStorage; card details are never stored).
@@ -23,11 +23,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;800&amp;display=swap">
-    <link rel="stylesheet" href="css/styles.css">
-    <script src="js/main.js" defer></script>
-    <script src="js/data.js" defer></script>
-    <script src="js/cart.js" defer></script>
-    <script src="js/store.js" defer></script>
+    <link rel="stylesheet" href="css/styles.css?v=1.0.0">
+    <script src="js/main.js?v=1.0.0" defer></script>
+    <script src="js/data.js?v=1.0.0" defer></script>
+    <script src="js/cart.js?v=1.0.0" defer></script>
+    <script src="js/store.js?v=1.0.0" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -36,14 +36,14 @@
     <div class="promo-bar">
         <div class="ticker" role="region" aria-label="Store announcements">
             <ul class="ticker__track is-looping">
-                <li>Grand opening coming soon</li>
+                <li>Grand Opening: 15% off with code GRANDOPEN15</li>
                 <li><span class="rg">G</span>ym Ball &middot; indoor size 7</li>
                 <li><span class="rg">G</span>ym Soxx compression</li>
                 <li><span class="rg">G</span>url Soxx &middot; coming soon</li>
                 <li>Embroidered logo caps</li>
                 <li>Each Rep. 1 Focus. 1 Goal.</li>
                 <!-- Second copy makes the loop seamless; screen readers skip it -->
-                <li aria-hidden="true">Grand opening coming soon</li>
+                <li aria-hidden="true">Grand Opening: 15% off with code GRANDOPEN15</li>
                 <li aria-hidden="true"><span class="rg">G</span>ym Ball &middot; indoor size 7</li>
                 <li aria-hidden="true"><span class="rg">G</span>ym Soxx compression</li>
                 <li aria-hidden="true"><span class="rg">G</span>url Soxx &middot; coming soon</li>
@@ -115,6 +115,7 @@
                     <li><a href="about.html">Our Story</a></li>
                     <li><a href="about.html#contact">Contact</a></li>
                     <li><a href="about.html#faq">FAQ</a></li>
+                    <li><a href="network.html">Network Test</a></li>
                 </ul>
             </nav>
             <nav aria-label="Order links">

@@ -2265,3 +2265,112 @@ textarea[aria-invalid="true"] {
         grid-template-columns: 1fr 1fr;
     }
 }
+
+/* ==========================================================================
+   Network Connection Test (network.html) - Project 5.5 Grand Opening
+   The section's data-mode (live / static / lost) set by js/network.js colors the page.
+   ========================================================================== */
+.net-test {
+    --net-color: #E0A800;                 /* amber while checking or static */
+    background: var(--charcoal);
+    color: var(--cream);
+}
+.net-test[data-mode="live"]   { --net-color: #3DDC84; }   /* green: connected */
+.net-test[data-mode="static"] { --net-color: #FFBF00; }   /* amber: static file */
+.net-test[data-mode="lost"]   { --net-color: #FF6B5E; }   /* red: server or network lost */
+
+.net-test .title-bar { color: var(--cream); }
+
+.net-status {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    margin-bottom: var(--space-lg);
+    border: 2px solid var(--net-color);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.04);
+}
+.net-status__light {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--net-color);
+    box-shadow: 0 0 0 0 var(--net-color);
+    animation: net-pulse 1.6s ease-out infinite;
+}
+@keyframes net-pulse {
+    0%   { box-shadow: 0 0 0 0 var(--net-color); }
+    100% { box-shadow: 0 0 0 14px rgba(0, 0, 0, 0); }
+}
+.net-status__label {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    letter-spacing: 0.04em;
+    color: var(--net-color);
+}
+.net-status__detail { margin: 0.25rem 0 0; color: var(--stone); }
+
+.net-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: var(--space-sm);
+    margin: 0 0 var(--space-lg);
+}
+.net-card {
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid rgba(243, 238, 228, 0.18);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.05);
+}
+.net-card--key { border-top: 4px solid var(--net-color); }
+.net-card--wide { grid-column: 1 / -1; }
+.net-card dt {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+.net-card dd { margin: 0.35rem 0 0; font-size: 1.05rem; font-weight: 600; overflow-wrap: anywhere; }
+.net-card--key dd:first-of-type { font-family: var(--font-display); font-size: 1.9rem; letter-spacing: 0.02em; }
+.net-card .net-card__note { font-size: 0.85rem; font-weight: 400; color: var(--stone); }
+.net-grid--small .net-card dd { font-variant-numeric: tabular-nums; }
+
+.net-subtitle {
+    margin: 0 0 var(--space-sm);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    letter-spacing: 0.04em;
+    color: var(--cream);
+}
+.net-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); margin-bottom: var(--space-lg); }
+.net-test .link-btn { color: var(--gold); }
+
+.net-log {
+    list-style: none;
+    margin: 0 0 var(--space-lg);
+    padding: 0;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.95rem;
+}
+.net-log li {
+    padding: 0.4rem 0.75rem;
+    border-left: 4px solid var(--stone);
+    background: rgba(255, 255, 255, 0.04);
+    margin-bottom: 0.35rem;
+}
+.net-log li.is-ok     { border-left-color: #3DDC84; }
+.net-log li.is-bad    { border-left-color: #FF6B5E; }
+.net-log li.is-static { border-left-color: var(--gold); }
+.net-log time { color: var(--gold); margin-right: 0.5rem; }
+
+.net-modes { margin: 0; padding-left: 1.2rem; color: var(--cream); }
+.net-modes li { margin-bottom: 0.4rem; }
+.net-modes code { color: var(--gold); }
+
+@media (prefers-reduced-motion: reduce) {
+    .net-status__light { animation: none; }
+}
