@@ -4,7 +4,7 @@ Front-end website for **Gym Apparel CO. LLC**, an athletic brand that sells bask
 
 **Author:** Carrnell Baskerville
 **Started:** November 15, 2026
-**Last updated:** December 10, 2026 (Project 4.7 Smart Cart: Milestone 4)
+**Last updated:** December 13, 2026 (Project 5.5 Grand Opening: Milestone 5, release v1.0.0)
 **Live site:** https://carrnellb.github.io/gym-apparel-co-store/
 
 > **Known issue. Replace before launch:** the homepage logo animation (`media/logo-animation.mp4`) still carries its original soundtrack, a commercial powerlifting track and a movie clip. It is allowed only while this site is an unpublished course prototype. Replace it with original or licensed audio before the store goes live.
@@ -13,13 +13,28 @@ Front-end website for **Gym Apparel CO. LLC**, an athletic brand that sells bask
 
 The site lets a shopper browse the product lines (Gym Ball, Gym Soxx, Gurl Soxx and Logo Caps), read the details of a product, add items to a cart that is saved in the browser, change quantities, and check out with an order confirmation. The goal is a bold, accessible storefront with motion that puts the gym rat logo and the black, gold and cream brand colors front and center.
 
-## How to view it
+## How to run it
 
-Open the live site above (GitHub Pages), or open `index.html` in Chrome, Edge, Firefox or Safari. The cart is saved with `localStorage`, so it survives refreshes and closed browsers on the same site.
+The same files can be opened three ways. The **Network Connection Test** page (`network.html`) shows which one you are using.
+
+| Way to open it | Address | What works |
+|---|---|---|
+| Public web host (GitHub Pages) | https://carrnellb.github.io/gym-apparel-co-store/ | Everything. Anyone on the internet can open it (HTTPS, port 443). |
+| Local server (VS Code Live Preview) | `http://127.0.0.1:3000/` | Everything, on this computer only. Best for testing before a commit. |
+| Static file | `file:///.../index.html` | Pages and styles. Cookies are blocked by Chrome, so the Network Test reports "Static file mode". |
+
+**Run it locally with Live Preview**
+
+1. Install Visual Studio Code and the **Live Preview** extension by Microsoft (`ms-vscode.live-server`).
+2. Clone the repository: Source Control > Clone Repository > paste `https://github.com/Carrnellb/gym-apparel-co-store.git`.
+3. Open the folder, right-click `index.html` (or `network.html`) and choose **Show Preview**. VS Code starts a server at `http://127.0.0.1:3000`.
+4. Open `http://127.0.0.1:3000/network.html` in Chrome or Edge. The banner turns green and reads **NETWORK CONNECTION ESTABLISHED**.
+
+The cart is saved with `localStorage`, so it survives refreshes and closed browsers on the same site.
 
 ## Pages
 
-| Page | File | Status after Milestone 4 |
+| Page | File | Status after Milestone 5 |
 |---|---|---|
 | Store Homepage | `index.html` | Complete: header, hero with logo animation, category cards, featured products, brand story, email sign-up, footer |
 | Shop | `shop.html` | 12 products built by a JavaScript loop, stock count and Add to Cart on every card, sold-out cards disabled with an "Out of Stock" cursor tooltip, line filters, coupon box, Reset demo stock |
@@ -28,15 +43,20 @@ Open the live site above (GitHub Pages), or open `index.html` in Chrome, Edge, F
 | Checkout | `checkout.html` | Validated shipping and purchase forms, order summary from the real cart, coupons, free standard shipping at $75, empty-cart guard; placing the order saves it and empties the cart |
 | Order Confirmation | `confirmation.html` | Order number, date and time, items, coupon savings, shipping, total and shipping address |
 | About / Contact | `about.html` | Brand story, values, validated contact form (Full Name, Email Address, Subject, Message) and FAQ |
+| Network Connection Test | `network.html` | Local host name, communication port, transmission protocol and last time launched, plus a live clock, session uptime, online status, server response time and a connection log that refresh on their own (Milestone 5) |
+
+Every page links to the Network Test in the footer (Company > Network Test).
 
 ## Folder structure
 
 ```
 gym-apparel-co-store/
 ├── index.html, shop.html, product.html, cart.html,
-│   checkout.html, confirmation.html, about.html
+│   checkout.html, confirmation.html, about.html,
+│   network.html          Network Connection Test (Milestone 5)
 ├── css/styles.css        one external stylesheet for every page
 ├── js/main.js            small enhancements (video buttons, email sign-up)
+├── js/network.js         Network Connection Test readings and launch cookie
 ├── js/data.js            product catalog (prices, stock, sizes), coupons, shipping rules
 ├── js/cart.js            cart + inventory in localStorage, header count, toast, tooltip,
 │                         cart page and product page
@@ -44,6 +64,25 @@ gym-apparel-co-store/
 ├── images/               logo, icons and product photos
 └── media/                logo animation video
 ```
+
+Every page loads its CSS and JavaScript with a version number (for example `css/styles.css?v=1.0.0`). Raise the number after a change so browsers and GitHub Pages stop serving the old cached copy.
+
+## Network Connection Test (Milestone 5)
+
+`js/network.js` reads the page's own address (`window.location`) and fills in:
+
+| Reading | Where it comes from | Live Preview example | GitHub Pages example |
+|---|---|---|---|
+| Local Host Name | `location.hostname` | `127.0.0.1` (local server) | `carrnellb.github.io` (public host) |
+| Current Communication Port | `location.port`, or the protocol's default | `3000` | `443` (default for HTTPS) |
+| Current Transmission Protocol | `location.protocol` | `HTTP` | `HTTPS` |
+| Last Time Launched | cookie `gacLastLaunch` saved on the previous visit | date and time of the last launch | date and time of the last launch |
+
+- The cookie is read **before** the new launch is saved, so a refresh shows the launch before it. It lasts 30 days and is limited to this site's folder. `localStorage` is a backup for `file:` pages, where Chrome blocks cookies.
+- While the page is live, every reading refreshes once a second, and every 5 seconds the page asks the server for itself again (a `HEAD` request) and logs the status code and response time.
+- The banner is **green** (NETWORK CONNECTION ESTABLISHED) on a server, **amber** for a static file, and **red** if the browser goes offline or the server stops answering (for example, when Live Preview is stopped).
+- **Run Test Again** checks immediately; **Clear launch history** deletes the cookie.
+
 
 ## Feature Roadmap
 
@@ -53,7 +92,8 @@ gym-apparel-co-store/
 | 2. Store Homepage + page framework | Nov 22, 2026 | Semantic HTML for all 7 pages, external stylesheet, responsive layout, motion | Complete |
 | 3. Shop, forms and validation | Nov 29, 2026 | Product data for all items, JavaScript product loop, coupons, contact/shipping/purchase forms with validation | Complete (Project 3.6) |
 | 4. Cart and Checkout | Dec 6, 2026 | Saved cart, quantity controls, inventory awareness, checkout totals, order confirmation details | Complete (Project 4.7, Dec 10) |
-| 5. Polish and launch | Dec 13, 2026 | Accessibility and contrast review, browser testing, final photos, replace the logo animation soundtrack, final commit | In progress (product page now data-driven; discount text contrast fixed; site published on GitHub Pages) |
+| 5. Polish and launch | Dec 13, 2026 | Network Connection Test page, local hosting, accessibility and contrast review, browser and phone testing, cache-busting version numbers, Grand Opening promotion, release v1.0.0 | Complete (Project 5.5) |
+| 6. After launch | Jan 2027 | Final photos for The Claw, The Black Claw, Gurl Soxx and the trucker hat; stock tracked by size; original logo animation soundtrack; Edge and Firefox testing on Windows | Planned |
 
 ## Demo coupon codes
 
@@ -80,6 +120,15 @@ Codes are not case sensitive. Any other code is rejected with a message. The che
 - Placing an order keeps the sold units out of stock. **Reset demo stock** on the Shop page restores the starting counts.
 - To inspect the data: open DevTools > Console and type `JSON.parse(localStorage.getItem("gacCart"))`.
 
+## Testing (Milestone 5)
+
+| Check | Tool | Result |
+|---|---|---|
+| Accessibility (WCAG 2.0, 2.1 and 2.2 A/AA rules) on all 8 pages | axe-core 4 in Chromium, animations settled | 0 violations on every page |
+| JavaScript errors and broken images on all 8 pages | Chromium at 1366 px and 390 px (phone) | No script errors, no broken images |
+| Phone width (390 px) | Chromium | No sideways scrolling on any page |
+| Network Connection Test | Local server (`http://127.0.0.1:3000`) and GitHub Pages | Correct host, port, protocol and last launch; values refresh every second |
+
 ## Brand Colors
 
 | Name | Hex | Use |
@@ -103,6 +152,10 @@ Every text color pair meets the WCAG 4.5:1 contrast ratio.
 
 ## References
 
+- GitHub Docs. (n.d.). *Basic writing and formatting syntax*. https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax
+- Microsoft. (n.d.). *Live Preview* [Visual Studio Code extension]. https://marketplace.visualstudio.com/items?itemName=ms-vscode.live-server
+- MDN Web Docs. (n.d.). *Location*. https://developer.mozilla.org/en-US/docs/Web/API/Location
+- MDN Web Docs. (n.d.). *Document: cookie property*. https://developer.mozilla.org/en-US/docs/Web/API/Document/cookie
 - MDN Web Docs. (n.d.). *CSS: Cascading Style Sheets*. https://developer.mozilla.org/en-US/docs/Web/CSS
 - W3Schools. (n.d.). *CSS tutorial*. https://www.w3schools.com/css/
 - W3Schools. (n.d.). *JavaScript RegExp*. https://www.w3schools.com/js/js_regexp.asp
